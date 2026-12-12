@@ -18,7 +18,7 @@ interface JobSummary { id: string; kind: string; title: string; command?: string
 
 **Heavy jobs** (evaluation, optimization, workload, candidate evaluation) are serialized: starting one while another runs returns `409 { error }`. Scheduled continuous evaluation is paused while a heavy job runs.
 
-**Demo mode** (`DEMO_MODE=1`): `GET /demo` returns `{ demo:true, recordedAt, agent, agentVersion }`; every non-GET request returns `403`; live-service views (`/context`, `/evals/options`, `/monitoring`, `/traces/*`) are answered from `demo-data/snapshots`, and everything else from `demo-data/state`. Recorded data carries `__PLACEHOLDER__` tokens for environment-specific values; if `config/demo-values.local.json` (git-ignored) exists, every response has its tokens replaced with those values.
+**Demo mode** (the default with `npm start` or `npm run dev`, `DEMO_MODE=1`): `GET /demo` returns `{ demo:true, recordedAt, agent, agentVersion }`; every non-GET request returns `403`; live-service views (`/context`, `/evals/options`, `/monitoring`, `/traces/*`) are answered from `demo-data/snapshots`, and everything else from `demo-data/state`. Use `npm run start:live` or `npm run dev:live` to enable live mode. Recorded data carries `__PLACEHOLDER__` tokens for environment-specific values; if `config/demo-values.local.json` (git-ignored) exists, every response has its tokens replaced with those values.
 
 ## Workflow steps (10-step workflow)
 | Method | Path | Notes |

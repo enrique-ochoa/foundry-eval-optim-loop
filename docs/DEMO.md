@@ -10,7 +10,7 @@ The demo shows **pre-run results only**. Nothing is executed live: the slow step
 
 ```powershell
 npm run build --prefix backend; npm run build --prefix frontend   # once
-npm run demo --prefix backend                                      # http://127.0.0.1:8787, read-only
+npm start                                                          # http://127.0.0.1:8787, read-only
 ```
 
 A yellow banner confirms the results are recorded. All write requests return HTTP 403, and no Azure access is needed.
@@ -43,7 +43,7 @@ The recording holds `__PLACEHOLDER__` tokens instead of the real subscription, r
 ## Recording fresh results
 
 ```powershell
-npm start --prefix backend              # normal mode, needs Azure access
+npm run start:live                       # live mode, needs Azure access
 # run the steps with the CLI (npm run cli --prefix backend -- ...) or the GitHub workflows
 npm run demo:export --prefix backend    # copies results to demo-data/ and sanitizes paths, emails and, with config/demo-values.local.json, ids and resource names
 npm run demo:sanitize --prefix backend  # makes sure no real value is left in demo-data/ or agent/evals/ (replaces it with its __PLACEHOLDER__)

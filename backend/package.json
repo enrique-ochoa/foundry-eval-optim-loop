@@ -4,14 +4,16 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx src/server.ts",
-    "dev:watch": "tsx watch src/server.ts",
+    "dev": "cross-env DEMO_MODE=1 tsx src/server.ts",
+    "dev:live": "cross-env DEMO_MODE=0 tsx src/server.ts",
+    "dev:watch": "cross-env DEMO_MODE=1 tsx watch src/server.ts",
     "cli": "tsx src/cli.ts",
     "demo:export": "tsx src/demo-export.ts",
     "demo:sanitize": "tsx src/demo-sanitize.ts",
     "demo": "cross-env DEMO_MODE=1 node dist/server.js",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/server.js",
+    "start": "cross-env DEMO_MODE=1 node dist/server.js",
+    "start:live": "cross-env DEMO_MODE=0 node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

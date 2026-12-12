@@ -44,14 +44,14 @@ The demo agent is a Contoso Outdoor **customer-support agent** (order lookup, re
 
 # 2. Show the recorded results (no Azure access needed): http://127.0.0.1:8787
 npm run build --prefix backend; npm run build --prefix frontend
-npm run demo --prefix backend
+npm start
 ```
 
 Each step screen shows the command, the GitHub Action and the recorded outcome (a summary with links to the Foundry resources, and the raw output collapsed). A presenter script is in [docs/DEMO.md](docs/DEMO.md).
 
 ### Recorded results (nothing runs live)
 
-`npm run demo --prefix backend` serves the committed results in [demo-data/](demo-data) read-only (`DEMO_MODE=1`): every write is blocked. Refresh the recording after real runs with `npm run demo:export --prefix backend` (ids, local paths and emails are sanitized).
+`npm start` serves the committed results in [demo-data/](demo-data) read-only (`DEMO_MODE=1`): every write is blocked and a "Pre-run results" banner identifies recorded data. `npm run dev` also defaults to recorded data. To use live data and enable API writes, explicitly start `npm run start:live` (or `npm run dev:live` for development). Refresh the recording after real runs using the live backend and `npm run demo:export --prefix backend` (ids, local paths and emails are sanitized).
 
 The committed recording contains no subscription, resource names or ids: they are `__PLACEHOLDER__` tokens (for example `__SUBSCRIPTION_ID_B64__`, `__RESOURCE_GROUP__`, `__FOUNDRY_ACCOUNT__`, `__FOUNDRY_PROJECT__`). In that state the demo shows the tokens and the Foundry links are disabled, because those resources are private to whoever recorded them.
 
@@ -69,7 +69,7 @@ The committed recording contains no subscription, resource names or ids: they ar
 
 Run steps with `npm run cli --prefix backend -- <command>` (see `--help`): `build-dataset --mode A|B`, `eval`, `optimize`, `deploy-candidate`, `rollback`, `compare`, `alert-check`, plus supporting commands. The workflows in [.github/workflows](.github/workflows) wrap these commands and the `azd` calls, one per step (`01-deploy-agent` ... `10-refresh-dataset`), authenticate with Azure OIDC through [.github/actions/setup](.github/actions/setup), and use a `production` environment approval for deploying a candidate. Configure the repository variables `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_RESOURCE_GROUP`, `AZURE_AI_ACCOUNT_NAME`, `AZURE_AI_PROJECT_NAME` and `AZURE_AI_MODEL_DEPLOYMENT_NAME`, and optionally `ALERT_THRESHOLD` (default 0.75). The workflow YAML parses, but the workflows have not been run on GitHub yet.
 
-The backend (`npm start --prefix backend`) also exposes the same operations as an API for the CLI and for recording runs ([docs/API.md](docs/API.md)).
+The live backend (`npm run start:live`) also exposes the same operations as an API for the CLI and for recording runs ([docs/API.md](docs/API.md)).
 
 ### Push alert from Application Insights (alternative to the pull check)
 
@@ -88,7 +88,7 @@ How it behaves, from the project's own data:
 - Repeat firing is limited by a 24-hour mute period on the alert and a `concurrency` group on workflow 10.
 - The alert scores individual evaluator results, while `alert-check` uses Foundry's per-run counts, so the two numbers differ slightly. On the recorded data the 24-hour pass rate of scheduled results was about 43%.
 
-UI development: `npm run dev` (backend, no file-watching so running jobs are never interrupted) and `npm run dev:ui` (Vite on :5173).
+UI development: `npm run dev` (recorded-data backend, no file-watching) and `npm run dev:ui` (Vite on :5173). Use `npm run dev:live` for the live backend.
 
 ## Architecture
 

@@ -63,6 +63,10 @@ function copyTree(src: string, dst: string, secrets: string[], skip: (f: string,
 }
 
 async function main(): Promise<void> {
+  const mode = await fetch(`${BASE}/demo`);
+  if (mode.ok) throw new Error("Cannot export from a demo-mode backend. Start the live backend with npm run start:live --prefix backend.");
+  if (mode.status !== 404) throw new Error(`Cannot determine backend mode: /demo -> HTTP ${mode.status}`);
+
   const ctx = await get<any>("/context");
   subscriptionName = String(ctx.tools?.azAccount?.name ?? "");
   const secrets = [String(ctx.ctx?.subscriptionId ?? ""), String(ctx.ctx?.logAnalyticsWorkspaceId ?? "")].filter(Boolean);
