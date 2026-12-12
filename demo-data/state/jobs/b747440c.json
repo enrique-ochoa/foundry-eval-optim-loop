@@ -1,0 +1,14 @@
+{
+  "id": "b747440c",
+  "kind": "monitoring.enable",
+  "title": "Enable continuous evaluation",
+  "status": "failed",
+  "startedAt": "2026-12-08T04:27:26.159Z",
+  "logs": [
+    "$ azd ai eval init --target support-agent --source traces --trace-days 1 --max-traces 50 --evaluation-level turn --evaluator builtin.task_adherence,builtin.relevance,builtin.task_completion,builtin.intent_resolution --judge-model gpt-5.6-terra --name support-agent-monitor --path ./evals --no-prompt",
+    "ERROR: an eval named \"support-agent-monitor\" already exists in evals/azure.eval.yaml; choose another name with --name. `init` only adds: editing an eval is a file edit",
+    "ERROR: azd ai eval init --target exited with code 1"
+  ],
+  "error": "azd ai eval init --target exited with code 1",
+  "endedAt": "2026-12-08T04:27:30.686Z"
+}

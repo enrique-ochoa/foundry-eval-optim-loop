@@ -1,0 +1,28 @@
+{
+  "id": "2ef61d12",
+  "kind": "evals.collect",
+  "title": "Collect results for evalrun_ed54087c479e40b1b65b21b039d6bd0a",
+  "status": "failed",
+  "startedAt": "2026-12-07T23:52:19.074Z",
+  "logs": [
+    "$ azd ai eval run show --eval support-agent-1ef980 --run evalrun_ed54087c479e40b1b65b21b039d6bd0a --wait --path ./evals --no-prompt",
+    "  status: completed",
+    "Run       evalrun_ed54087c479e40b1b65b21b039d6bd0a",
+    "Name      baseline (agent v3)",
+    "Status    completed",
+    "Results   0 passed, 51 failed, 5 errored",
+    "Investigate:",
+    "  azd ai eval run output list --eval eval_62a8843ab155431188a301da404da271 --run evalrun_ed54087c479e40b1b65b21b039d6bd0a",
+    "  azd ai eval run output list --eval eval_62a8843ab155431188a301da404da271 --run evalrun_ed54087c479e40b1b65b21b039d6bd0a --failed-only",
+    "  azd ai eval run output list --eval eval_62a8843ab155431188a301da404da271 --run evalrun_ed54087c479e40b1b65b21b039d6bd0a --status errored",
+    "Rows that errored were never scored, so the failing-row listing does not hold them.",
+    "Export complete results:",
+    "  azd ai eval run output export --eval eval_62a8843ab155431188a301da404da271 --run evalrun_ed54087c479e40b1b65b21b039d6bd0a --output-file ./evalrun_ed54087c479e40b1b65b21b039d6bd0a.json",
+    "Portal: https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_62a8843ab155431188a301da404da271/run/evalrun_ed54087c479e40b1b65b21b039d6bd0a",
+    "$ azd ai eval run output export --eval eval_62a8843ab155431188a301da404da271 --run evalrun_ed54087c479e40b1b65b21b039d6bd0a --output-file <repo>\\.foundry\\results\\evalrun_ed54087c479e40b1b65b21b039d6bd0a.raw.json --no-prompt",
+    "ERROR: <repo>/.foundry/results/evalrun_ed54087c479e40b1b65b21b039d6bd0a.raw.json already exists; pass --force to overwrite it",
+    "ERROR: azd ai eval run output exited with code 1"
+  ],
+  "error": "azd ai eval run output exited with code 1",
+  "endedAt": "2026-12-07T23:52:23.508Z"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "14cbe1e9",
+  "kind": "evals.run",
+  "title": "Evaluate agent: baseline v2 (agent v9)",
+  "status": "failed",
+  "startedAt": "2026-12-08T08:20:10.667Z",
+  "logs": [
+    "Evaluation \"support-agent-d82a29\": dataset support-agent-curated-v2 (full), evaluators: builtin.task_adherence, builtin.intent_resolution, support-agent-rubric",
+    "$ azd ai eval create support-agent-d82a29 --path ./evals --no-prompt",
+    "ERROR: evaluator \"support-agent-rubric\": evaluator \"support-agent-rubric\" is at version 3 on the project but 1 was recorded at the last deploy, and the local definition does not match it: something published a version outside this configuration, which `azd ai eval evaluator update` on the same evaluator also does. Publishing over it would leave that change behind, so read it with `azd ai eval evaluator show support-agent-rubric --version 3 --output-file <path>` and bring it into the declared source before deploying again, or delete that version if it was a mistake",
+    "ERROR: azd ai eval create support-agent-d82a29 exited with code 1"
+  ],
+  "error": "azd ai eval create support-agent-d82a29 exited with code 1",
+  "endedAt": "2026-12-08T08:20:14.427Z"
+}

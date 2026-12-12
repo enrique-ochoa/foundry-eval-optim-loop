@@ -1,0 +1,14 @@
+{
+  "id": "cbbe8c3a",
+  "kind": "evals.rubric.publish",
+  "title": "Publish new version of rubric support-agent-rubric",
+  "command": "azd ai eval evaluator update support-agent-rubric --from-file <repo>\\agent\\evals\\evaluators\\support-agent-rubric.json --no-prompt",
+  "status": "succeeded",
+  "startedAt": "2026-12-08T08:19:50.423Z",
+  "logs": [
+    "$ azd ai eval evaluator update support-agent-rubric --from-file <repo>\\agent\\evals\\evaluators\\support-agent-rubric.json --no-prompt",
+    "Registered evaluator support-agent-rubric version 3"
+  ],
+  "exitCode": 0,
+  "endedAt": "2026-12-08T08:19:58.368Z"
+}

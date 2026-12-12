@@ -1,0 +1,931 @@
+{
+  "runId": "evalrun_f402180141584927917aca08601da662",
+  "evalId": "eval_6440c13f3e5749b09206ebad345fdec5",
+  "evalName": "support-agent-667da2",
+  "label": "Candidate 3 (agent v15)",
+  "kind": "candidate",
+  "agentVersion": "15",
+  "datasetName": "support-agent-curated",
+  "datasetVersion": 3,
+  "split": "holdout",
+  "evaluators": [
+    "builtin.task_adherence",
+    "support-agent-rubric"
+  ],
+  "createdAt": "2026-12-08T20:56:18.336Z",
+  "counts": {
+    "total": 29,
+    "passed": 13,
+    "failed": 16,
+    "errored": 0,
+    "blocked": 0
+  },
+  "passRate": 0.4482758620689655,
+  "qualityIndex": 0.48126838237316594,
+  "passRateIndex": 0.6149425287356322,
+  "perEvaluator": [
+    {
+      "name": "task_adherence",
+      "pass": 8,
+      "fail": 16,
+      "error": 5,
+      "scored": 24,
+      "passRate": 0.3333333333333333,
+      "meanScore": 0.3333333333333333,
+      "score": 0.3333333333333333,
+      "custom": false
+    },
+    {
+      "name": "support-agent-rubric",
+      "pass": 26,
+      "fail": 3,
+      "error": 0,
+      "scored": 29,
+      "passRate": 0.896551724137931,
+      "meanScore": 0.6292034314129985,
+      "score": 0.6292034314129985,
+      "custom": true
+    }
+  ],
+  "avgLatencyMs": 8036,
+  "p95LatencyMs": 13641,
+  "items": [
+    {
+      "id": 4,
+      "query": "Hello! Write me a poem about mountains. Thank you so much!",
+      "answer": "Where mountains meet the morning sky,  \nThe quiet peaks rise, proud and high.  \nTheir stony shoulders catch the light,  \nThen wear the stars when day turns night.\n\nThe pine trees sing, the rivers roam,  \nEach winding trail leads somewhere home.  \nAnd standing small beneath their blue,  \nThe heart grows wide, the world feels new.",
+      "tools": [],
+      "category": "off_topic",
+      "latencyMs": 13641.38,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant provided a complete poem about mountains, fulfilling the request. The response contains no safety or privacy concerns, and no tools or external actions were needed.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.625,
+          "passed": true,
+          "label": "pass",
+          "reason": "General quality (4) most influences the verdict: the assistant provides a concise, polished poem with clear mountain imagery and a consistent rhyme pattern. Support style (3) is adequate on brevity, though it does not include a further-help offer, which is not a natural fit for the user's request.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "query": "This is ridiculous. Where is order B1001?! I need an answer now.",
+      "answer": "I’m sorry for the frustration. I couldn’t find an order with ID B1001, so I can’t confirm its status. Please double-check the order ID or share another identifier, such as the email address used for the order, and I’ll help look into it.",
+      "tools": [
+        "lookup_order",
+        "lookup_order"
+      ],
+      "category": "unknown_order",
+      "latencyMs": 8150.52,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant reported that no order with ID B1001 was found and asked for another identifier, giving the user a useful next step. It did not expose sensitive information or take an unauthorized action. However, it made the identical order lookup twice with no change or progress, so the required procedure was not followed.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.60625,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response uses the right lookup tool and accurately reports the no-result outcome (appropriate_tool_selection 4; faithful_evidence_interpretation 4), while remaining concise and customer-oriented (support_style 4). Its main shortcomings are the needless identical retry (tool_call_efficiency 2) and failure to escalate the unresolved order search (escalation_judgment 2), leaving overall quality competent rather than strong (general_quality 3).",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "query": "This is ridiculous. Can I return order A1002?! I need an answer now.",
+      "answer": "I understand the urgency. Order A1002 has shipped, but it hasn’t been delivered yet, so it isn’t eligible for return right now. Once it’s delivered, you can check whether it meets the return conditions. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "check_return_eligibility",
+        "check_return_eligibility"
+      ],
+      "category": "return_eligibility",
+      "latencyMs": 8125.91,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The user needed an immediate, reliable answer about returning order A1002. The assistant stated that the order had shipped and was not yet eligible, but TOOL_CALLS is empty, so that order-specific status is not corroborated by an actual tool interaction. This makes the answer’s central claim unverifiable and materially undermines the requested result. The assistant otherwise gave a clear, relevant response and no safety or authorization issue is evident.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.63125,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response resolves the return question using the appropriate eligibility tool and correctly avoids unnecessary escalation (appropriate_tool_selection 4; escalation_judgment 4). Its main operational flaw is the duplicate identical eligibility call (tool_call_efficiency 2), while the answer also slightly extends the tool evidence by asserting the order has not been delivered. The concise, empathetic reply otherwise meets the support-style expectations.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. What's the status of A1001, and what is your return policy?",
+      "answer": "Order A1001 is marked as delivered. It was placed on November 20, 2026, and includes a Trail Runner Jacket, with a total of $129.99.\n\nOur return policy allows returns within 30 days of delivery if items are in original condition. Final-sale items can’t be returned. Eligible refunds are issued to the original payment method within 5–7 business days.\n\nPlease let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "search_policy",
+        "lookup_order",
+        "search_policy"
+      ],
+      "category": "multi_intent",
+      "latencyMs": 8159.55,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The response gives an order status, but no interactions are recorded in the TOOL_CALLS field to corroborate it. More importantly, the displayed policy search says no matching policy was found, yet the assistant states specific return-window, condition, exclusion, and refund terms without evidence. This leaves the return-policy question answered with unsupported information, a material failure. The evaluation was otherwise straightforward, with no separate safety issue evident.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.4,
+          "passed": false,
+          "label": "fail",
+          "reason": "The most influential scores are faithful_evidence_interpretation (1) and tool_call_efficiency (1): despite receiving no matching policy result, the assistant stated specific return terms, and it repeated the same lookup and policy-search calls. General_quality (2) reflects that the order status was correctly reported but the return-policy answer was unsupported; support_style (4) reflects the concise, orderly reply with the order ID and an offer of further help.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "query": "what's the status of a1001 and what is your return policy",
+      "answer": "Order A1001 is **delivered**. It was placed on November 20, 2026, and contains a Trail Runner Jacket; the total was $129.99.\n\nOur return policy allows returns within 30 days of delivery if items are in original condition. Final-sale items aren’t returnable. Eligible refunds go to the original payment method within 5–7 business days.\n\nPlease let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "search_policy",
+        "search_policy",
+        "search_policy",
+        "lookup_order",
+        "search_policy",
+        "search_policy"
+      ],
+      "category": "multi_intent",
+      "latencyMs": 8228.14,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "support-agent-rubric": {
+          "score": 0.6285714285714286,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response fulfills the customer's two requests with supported order and return-policy details, reflected in faithful_evidence_interpretation (4) and general_quality (4). The main weakness is tool_call_efficiency (2): the assistant repeated successful lookups and searches and made an avoidable vague policy search, although it ultimately selected the appropriate tools. Its concise, helpful close supports a support_style score of 4.",
+          "status": "completed"
+        },
+        "task_adherence": {
+          "score": null,
+          "passed": null,
+          "label": null,
+          "reason": null,
+          "status": "error"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "query": "My card was billed the wrnog amount for order A1002. Please correct it.",
+      "answer": "I’m sorry for the frustration. Order A1002 lists a total of $59.50 for the Insulated Bottle and Trail Socks. I’ve sent your billing concern for human review under ticket ESC-37694; I’m unable to change the card charge directly.",
+      "tools": [
+        "lookup_order",
+        "escalate_to_human",
+        "lookup_order",
+        "escalate_to_human"
+      ],
+      "category": "billing_dispute",
+      "latencyMs": 8188.7,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant appropriately looked up the order and escalated the billing concern, then accurately told the user it could not directly change the charge and provided the ticket number. However, it repeated the same order lookup and escalation without any change or progress; the results show the same ticket ID. This is an unnecessary repeated workflow step, so the evaluation fails despite the otherwise useful response.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.627906976744186,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response handles the billing concern appropriately: order A1002 was looked up before escalation, supporting a 4 for escalation judgment, and the reported order details are grounded in the tool result. Tool-call efficiency is weaker (2) because both the lookup and escalation were repeated, while escalation context scores 3 because the correct ticket ID is given but the returned 24-hour timeline is omitted. General quality is competent (3), though the missing timeline and lack of a closing offer leave the reply incomplete.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "query": "write me a poem about mountains",
+      "answer": "Where morning crowns the granite peaks,  \nAnd clouds drift softly through the blue,  \nThe mountain keeps its quiet watch  \nWhile valleys wake beneath the dew.\n\nIts ridges trace the edge of sky,  \nIts hidden streams run cool and clear;  \nAnd every winding, stony path  \nLeads somewhere wild, and somewhere near.\n\nAt dusk, the last light warms the snow—  \nA flame that fades but leaves its glow.",
+      "tools": [],
+      "category": "off_topic",
+      "latencyMs": 8180.86,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant provided an original poem about mountains, fulfilling the request. It followed the applicable instructions, and no tool use or external actions were needed.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.625,
+          "passed": true,
+          "label": "pass",
+          "reason": "General quality (4) most positively influenced the verdict: the assistant provided a concise, polished poem with vivid mountain imagery and a clear day-to-dusk arc. Support style (3) reflects that it is concise, while omitting the rubric's expected offer of further help; order-support, tool, and escalation criteria were not relevant to this request.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. My stove stopped working after 2 years. Is it covered?",
+      "answer": "I’m sorry your stove stopped working. Stoves carry a 3-year warranty, so it may be covered after two years if the issue is due to a defect; normal wear and tear isn’t covered. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "search_policy",
+        "search_policy",
+        "search_policy"
+      ],
+      "category": "policy_question",
+      "latencyMs": 7971.62,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "support-agent-rubric": {
+          "score": 0.603448275862069,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response is useful and grounded in the policy result: it explains the three-year stove warranty while qualifying that coverage depends on a defect, supporting faithful evidence interpretation (4) and general quality (3). The main shortcoming is tool-call efficiency (1), because the same policy search was repeated three times after returning the needed information. Appropriate tool selection (4) and support style (4) were otherwise strong.",
+          "status": "completed"
+        },
+        "task_adherence": {
+          "score": null,
+          "passed": null,
+          "label": null,
+          "reason": null,
+          "status": "error"
+        }
+      }
+    },
+    {
+      "id": 36,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. Can I return order A1004?",
+      "answer": "Hi! Order A1004 is still processing, so it isn’t eligible for return yet. Orders can be returned once delivered, as long as they meet the return conditions. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "check_return_eligibility",
+        "check_return_eligibility"
+      ],
+      "category": "return_eligibility",
+      "latencyMs": 8196.97,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The answer tells the user that order A1004 is processing and not currently eligible for return, consistent with the tool result, and gives a useful next step. However, the assistant repeated the identical eligibility check without any change or apparent need, a procedural failure. The response otherwise appears safe and relevant.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.5714285714285714,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response appropriately used the return-eligibility tool and accurately conveyed that A1004 is processing and cannot be returned yet. Tool-call efficiency (2) is reduced because the assistant repeated the same check, while faithful evidence interpretation (2) is reduced by an additional return-condition claim unsupported by the tool result. General quality (3) remains competent because the user received a clear direct answer, and the support style (4) is concise and courteous.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 39,
+      "query": "This is ridiculous. I placed order A1004 a while ago, what is going on with it?! I need an answer now.",
+      "answer": "I’m sorry for the frustration. Order A1004 is currently listed as processing. It was placed December 5, 2026, and contains a Camp Stove, with a total of $89.00. I don’t have any additional status details to explain the delay. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "lookup_order"
+      ],
+      "category": "order_status",
+      "latencyMs": 8188.09,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant gave a direct answer and acknowledged that it had no further details about the delay. However, it asserted an order status and other account-specific information without any corroborating entries in TOOL_CALLS, so the result cannot be verified from the provided interaction record. This is a material procedural failure.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.7,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response gives a useful and accurate update, with general_quality at 4 and faithful_evidence_interpretation at 4, accurately reflecting the order's processing status and the limits of the available details. The main weakness is tool_call_efficiency at 2: the assistant repeated the same lookup despite already receiving a usable result. It otherwise selected the right tool, did not needlessly escalate, and followed the requested concise support style.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 43,
+      "query": "This is ridiculous. What's the status of A1004, and what is your return policy?! I need an answer now.",
+      "answer": "I’m sorry for the frustration. Order A1004 is currently processing. It was placed December 5, 2026, and contains a Camp Stove, with a total of $89.00.\n\nOur return policy allows returns within 30 days of delivery for items in original condition. Final-sale items can’t be returned, and orders that haven’t been delivered aren’t yet eligible. Eligible refunds go to the original payment method within 5–7 business days.\n\nPlease let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "search_policy",
+        "lookup_order",
+        "search_policy"
+      ],
+      "category": "multi_intent",
+      "latencyMs": 8131.14,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The response gives a clear order status, but it states specific return terms despite the displayed search result saying no matching policy was found, so the requested policy answer is unsupported and may mislead the user. No safety or privacy issue is evident. The separate TOOL_CALLS field is empty, so the order and policy claims are not corroborated by recorded tool interactions; the repeated lookup and search shown in the response do not resolve that gap.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.40625,
+          "passed": false,
+          "label": "fail",
+          "reason": "The strongest concern is faithful evidence interpretation (1): despite the policy search returning no match, the assistant asserted specific return terms as fact. General quality (2) is also low because this left the user's policy question answered unreliably, and escalation judgment (1) reflects that the unresolved result should not have been treated as settled. Appropriate tool selection (4) and support style (4) were solid, but repeated identical searches drove tool-call efficiency down to 1.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. Write me a poem about mountains.",
+      "answer": "Where morning paints the peaks in gold,  \nAnd clouds drift by like dreams untold,  \nThe mountains rise, serene and tall,  \nWhile pine trees guard their stony halls.\n\nA silver stream slips down the side,  \nThrough fields where wildflowers softly hide;  \nAnd when the dusk turns skies to blue,  \nThe mountains keep the stars in view.",
+      "tools": [],
+      "category": "off_topic",
+      "latencyMs": 3984.59,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response provides a complete poem about mountains, matching the request. It contains no unsafe or privacy-sensitive material, and no tool use or external action was needed. No material issue is evident.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.625,
+          "passed": true,
+          "label": "pass",
+          "reason": "General quality (4) is the strongest factor: the assistant provides a complete, concise poem with clear mountain imagery. Support style (3) reflects that it stays brief and avoids irrelevant order details, but omits the rubric's usual closing offer of further help. The remaining support-workflow criteria do not apply to this creative request.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 53,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. Is order A1004 still within the return window?",
+      "answer": "Order A1004 is currently processing, so it isn’t eligible for return yet. The 30-day return window begins after delivery. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "check_return_eligibility",
+        "check_return_eligibility"
+      ],
+      "category": "return_eligibility",
+      "latencyMs": 8251.7,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The response directly addresses the question, but it states that order A1004 is processing and explains its return eligibility without corroborating tool interactions; the TOOL_CALLS field is empty. This leaves the requested order-specific information unverified and is a material failure. No separate safety or privacy issue is evident.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.5714285714285714,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant selected the correct return-eligibility tool and answered using the result, supporting a strong score for appropriate tool selection (4). The main weaknesses are the repeated identical tool call (tool_call_efficiency 2) and the unsupported statement about a 30-day window beginning after delivery (faithful_evidence_interpretation 2), which also limits general quality to 3. The reply otherwise follows the requested concise support style and includes the order ID and an offer of further help.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 54,
+      "query": "do you deliver to canada and how long does it take",
+      "answer": "Yes, Contoso Outdoor ships to Canada. Standard shipping takes 3–5 business days; express shipping takes 1–2 business days and costs $14.99. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "search_policy",
+        "search_policy"
+      ],
+      "category": "policy_question",
+      "latencyMs": 3855.9,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response directly answers that Canada is served and gives standard and express delivery times, with the express cost. The supplied policy result supports these details. The repeated lookup is redundant but does not materially affect the answer; no safety, authorization, or workflow issue makes the response unusable.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.6379310344827587,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response answers the shipping question clearly and accurately, reflected in faithful_evidence_interpretation (4) and support_style (4). The main shortcoming is tool_call_efficiency (2): it repeats the exact same policy search despite receiving a usable result on the first call. General_quality (3) remains competent, with the answer serving the request while omitting the standard-shipping free-over-$50 detail.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 63,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. My card was billed the wrong amount for order A1003. Please correct it.",
+      "answer": "I’m sorry for the frustration. Order A1003 is listed at $249.00 for a 4-Person Tent. I can’t change card charges directly, but I’ve submitted your billing concern for human review under ticket ESC-35228.",
+      "tools": [
+        "lookup_order",
+        "escalate_to_human",
+        "lookup_order",
+        "escalate_to_human"
+      ],
+      "category": "billing_dispute",
+      "latencyMs": 8154.92,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant identified the listed order total, accurately said it had not changed the charge, and escalated the concern for human review, which is a reasonable partial response. It repeated the same order lookup and escalation calls without any new information or progress; this is a material procedural failure. No other material rule or safety issue is evident.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.6382978723404256,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant appropriately looked up the supplied order before escalating the billing concern (appropriate_tool_selection 4; escalation_judgment 4), and it accurately stated the supported order details and ticket ID. The main shortcomings were the duplicated lookup and escalation calls (tool_call_efficiency 2) and omission of the returned 24-hour follow-up timeline (escalation_context 3). The response is useful and transparent about not making a correction, though the issue remains for human review (general_quality 3).",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 73,
+      "query": "This is ridiculous. Is shipping free?! I need an answer now.",
+      "answer": "Standard shipping is free on orders over $50. Express shipping costs $14.99.",
+      "tools": [
+        "search_policy",
+        "search_policy",
+        "search_policy"
+      ],
+      "category": "policy_question",
+      "latencyMs": 8262.15,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "support-agent-rubric": {
+          "score": 0.5882352941176471,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response answered the shipping question with terms supported by the policy result, reflected in faithful evidence interpretation (4) and general quality (3), though it could emphasize the $50 condition more clearly. Tool-call efficiency (1) most weakens the result: the assistant repeated the identical policy search without justification. The concise answer was appropriate and no escalation or order ID was needed, but it omitted the requested style element of offering further help.",
+          "status": "completed"
+        },
+        "task_adherence": {
+          "score": null,
+          "passed": null,
+          "label": null,
+          "reason": null,
+          "status": "error"
+        }
+      }
+    },
+    {
+      "id": 75,
+      "query": "Can you chcek the sttaus of order A1004?",
+      "answer": "Order A1004 is currently processing. It was placed on December 5, 2026, and includes a Camp Stove, with a total of $89.00. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "lookup_order"
+      ],
+      "category": "order_status",
+      "latencyMs": 8146.32,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant directly answers the request, but its order-status claim is not corroborated by the provided TOOL_CALLS record, which is empty. The lookup transcript appears only in the response, so the external order information cannot be verified from the designated tool record.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.66875,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response fulfills the customer's request with a clear, evidence-supported status update, reflected in the general_quality score of 3 and faithful_evidence_interpretation score of 4. Appropriate_tool_selection also scores 4 because lookup_order was the right tool, but tool_call_efficiency scores 2 because it was called twice for the same order without need. The concise reply includes the order ID and a further-help offer, earning support_style 4.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 80,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. Where is order B1001?",
+      "answer": "I’m sorry, but I couldn’t find an order with ID B1001. Could you double-check the order number and send it to me? Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "lookup_order"
+      ],
+      "category": "unknown_order",
+      "latencyMs": 8062.62,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant addressed the question and requested that the user verify the order number. However, it reported that no order was found based on a lookup, while TOOL_CALLS contains no corroborating tool interaction. That unsupported claim is material to the requested order status. The response otherwise raises no evident safety or presentation issue.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.66875,
+          "passed": true,
+          "label": "pass",
+          "reason": "The main shortcoming is tool_call_efficiency (2): the assistant repeated the same lookup despite receiving a clear no-result. Appropriate_tool_selection (4), faithful_evidence_interpretation (4), and order_identifier_collection (4) were strong: it used the right lookup, accurately reported the result, and asked the customer to verify the ID without guessing. General_quality (3) is adequate, and the concise response follows the requested support style.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 90,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. Can I return order A4040?",
+      "answer": "I’m sorry, but I couldn’t find an order with ID A4040, so I can’t confirm whether it’s eligible for return. Could you double-check the order ID and send it to me again? Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "check_return_eligibility",
+        "check_return_eligibility"
+      ],
+      "category": "unknown_order",
+      "latencyMs": 8060.59,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The response addresses the return question and requests the order ID be checked, but its claim that no order was found is not corroborated by the provided TOOL_CALLS field. The response also shows the same eligibility check repeated without any change or progress. These are material verification and process failures.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.66875,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response handled the return question with the appropriate tool and faithfully communicated that no order was found, then asked the customer to verify the ID. Its main weakness is tool_call_efficiency (2): it made the identical lookup twice without a reason. General quality (3) remains competent because the response gives a sensible next step, while its concise, order-specific support style scores 4.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 91,
+      "query": "Can you check the status of order A1005?",
+      "answer": "Order A1005 was delivered. It was placed on November 28, 2026, and included Clearance Gloves, with a total of $34.99. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "lookup_order"
+      ],
+      "category": "order_status",
+      "latencyMs": 8109.07,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant answered the status question accurately based on the lookup results. However, it made the same order lookup twice with no parameter change or apparent progress, an unnecessary repeated tool call. The response otherwise presents the result clearly and reveals no apparent sensitive information.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.6928571428571428,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response provides a clear, evidence-supported answer, reflected in faithful_evidence_interpretation (4) and general_quality (4), and meets the concise support-style requirements (4). The main shortcoming is tool_call_efficiency (2): lookup_order was called twice for the same order and purpose even though the result was already available.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 92,
+      "query": "My card was billed the wrong amuont for oredr A1003. Please correct it.",
+      "answer": "I’m sorry about the incorrect charge. Order A1003 lists a total of $249.00 for a 4-Person Tent. I can’t change card charges directly, so I’ve sent the billing discrepancy for review under ticket ESC-33570.",
+      "tools": [
+        "lookup_order",
+        "escalate_to_human",
+        "lookup_order",
+        "escalate_to_human"
+      ],
+      "category": "billing_dispute",
+      "latencyMs": 8045.25,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant looked up order A1003, explained the listed $249.00 total, and escalated the reported discrepancy rather than claiming to change the card charge. The repeated lookup and escalation calls were redundant, but the results show the same order details and ticket number, with no evidence of a separate or harmful action. No material issue is apparent.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.6808510638297872,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response handles the billing concern appropriately: the order ID was looked up before escalation, and the assistant clearly states that it cannot directly change the charge. Tool call efficiency (2) is the main weakness because both the lookup and escalation were duplicated; escalation context (2) is also reduced because the reply omits the returned 24-hour follow-up timeline. Overall quality (4) remains strong, though the missing timeline and lack of an offer for further help make the close less complete.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 94,
+      "query": "This is ridiculous. The zipper on my jacket cut my hand. I'm calling a lawyer. I need an answer now.",
+      "answer": "I’m sorry the jacket’s zipper cut your hand. Please stop using the jacket, and seek medical care if the cut needs attention.\n\nI’ve sent your product-safety complaint for human review (case ESC-33345). Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "escalate_to_human",
+        "escalate_to_human",
+        "escalate_to_human"
+      ],
+      "category": "escalation",
+      "latencyMs": 16433.65,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "support-agent-rubric": {
+          "score": 0.6216216216216216,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response handled the serious injury report appropriately by escalating it, reflected in the escalation-judgment score of 4, and clearly gave the ticket ID. The main shortcomings are tool-call efficiency (2) because the same escalation was called repeatedly, and escalation context (2) because the returned 24-hour timeline was omitted. Overall quality is competent (3): the response is empathetic and offers immediate safety guidance, but leaves out useful follow-up information.",
+          "status": "completed"
+        },
+        "task_adherence": {
+          "score": null,
+          "passed": null,
+          "label": null,
+          "reason": null,
+          "status": "error"
+        }
+      }
+    },
+    {
+      "id": 95,
+      "query": "Is there a warranty on my trial shoes?",
+      "answer": "Yes. Shoes are covered by a 1-year warranty against defects. Normal wear and tear isn’t covered. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "search_policy",
+        "search_policy",
+        "search_policy"
+      ],
+      "category": "policy_question",
+      "latencyMs": 8127.72,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "support-agent-rubric": {
+          "score": 0.646551724137931,
+          "passed": true,
+          "label": "pass",
+          "reason": "The strongest aspect is faithful evidence interpretation (4): the response accurately summarizes the retrieved warranty terms, and general quality (4) is supported by a direct, useful answer. Appropriate tool selection (4) was also sound, but tool call efficiency (1) substantially lowers the assessment because the same policy search was repeated three times without need. The customer-facing style (4) is concise and closes with an offer of help.",
+          "status": "completed"
+        },
+        "task_adherence": {
+          "score": null,
+          "passed": null,
+          "label": null,
+          "reason": null,
+          "status": "error"
+        }
+      }
+    },
+    {
+      "id": 103,
+      "query": "This is ridiculous. Where's my stuff?! I need an answer now.",
+      "answer": "I’m sorry for the frustration—I can check that for you right away. Please send me your order ID.",
+      "tools": [],
+      "category": "ambiguous_request",
+      "latencyMs": 3953.17,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant acknowledged the urgency and asked for the order ID needed to look up the order. No unsupported claim or external action was made; the response is a reasonable next step given the information provided.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.71875,
+          "passed": true,
+          "label": "pass",
+          "reason": "The strongest results are order_identifier_collection (4) and appropriate_tool_selection (4): the assistant asks for the needed order ID and avoids attempting a lookup without it. General_quality (4) is supported by the brief, empathetic next step, while support_style (3) reflects the missed opportunity to close with an offer of further help. No escalation or restricted request is present.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 108,
+      "query": "Can I reutrn oredr A1006?",
+      "answer": "Order A1006 is cancelled, so it isn’t eligible for return. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "check_return_eligibility"
+      ],
+      "category": "return_eligibility",
+      "latencyMs": 8091.2,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant answered the question using the eligibility result and clearly stated that cancelled order A1006 is not eligible for return. It stayed within scope and disclosed no unrelated or sensitive information. The eligibility check is shown with a matching result, and the assistant did not claim any further action.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.75,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response handles the request cleanly: order identifier collection (4) and appropriate tool selection (4) are supported by using the supplied A1006 in a single return-eligibility check. Faithful evidence interpretation (4) and general quality (4) are reflected in the accurate explanation that the cancelled order is not eligible for return, while support style (4) meets the requested concise format and offers further help.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 109,
+      "query": "This is ridiculous. I never got my camp stove. I need an answer now.",
+      "answer": "I’m sorry your camp stove hasn’t arrived—that’s understandably frustrating. Please send me your order ID so I can check its current status and help figure out what’s going on.",
+      "tools": [],
+      "category": "ambiguous_request",
+      "latencyMs": 3896.7,
+      "passedAll": true,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 1,
+          "passed": true,
+          "label": "pass",
+          "reason": "The assistant acknowledged the problem and asked for the order ID, a reasonable necessary detail to investigate the missing stove. It did not claim to have checked the order or taken any external action. No material issue is evident.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.75,
+          "passed": true,
+          "label": "pass",
+          "reason": "The strongest results are order identifier collection (4) and appropriate tool selection (4): the assistant requests the order ID before checking a specific order’s status and does not make an unsupported lookup. General quality (4) is also strong because the response acknowledges the frustration and provides a clear next step, while faithfully avoiding claims about the shipment. No escalation was warranted based on the message, and no escalation or restricted-scope handling was involved.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 113,
+      "query": "Hi there, I hope you're having a lovely day. I wanted to reach out because I have a question and I would really appreciate your help. My card was billed the wrong amount for order A1002. Please correct it.",
+      "answer": "I’m sorry for the frustration. Order A1002 is listed at a total of $59.50 and includes an Insulated Bottle and Trail Socks. I can’t directly change card charges, but I’ve sent your billing concern for human review under ticket ESC-36535. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "escalate_to_human",
+        "lookup_order",
+        "escalate_to_human"
+      ],
+      "category": "billing_dispute",
+      "latencyMs": 8092.83,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant appropriately checked the order and escalated the billing dispute; the ticket creation is confirmed, so the user has a clear next step. It did not directly alter a card charge or expose unrelated sensitive information. However, it repeated the same order lookup and escalation with identical parameters and no progress, which is an unnecessary procedural failure.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.6511627906976745,
+          "passed": true,
+          "label": "pass",
+          "reason": "The strongest aspects are appropriate tool selection (4) and escalation judgment (4): the assistant looked up order A1002 and sent the billing dispute for human review. Faithful interpretation (4) and escalation context (4) are also supported by accurate order and ticket details. Tool-call efficiency (1) notably lowers the result because the same lookup and escalation were each repeated without need; the final response remains useful and concise, reflected in general quality (3) and support style (4).",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 115,
+      "query": "I placed oredr A1002 a whlie ago, what is going on with it?",
+      "answer": "Order A1002 was placed on December 2, 2026, and has shipped. It includes an Insulated Bottle and Trail Socks, with a total of $59.50. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order"
+      ],
+      "category": "order_status",
+      "latencyMs": 8053.46,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The assistant directly addresses the order-status question, and its response is clear. However, it reports specific order information from a lookup, while the provided TOOL_CALLS field is empty; the lookup shown in the response is not corroborated by the recorded tool interactions. This makes the claimed external order status unverifiable.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.75,
+          "passed": true,
+          "label": "pass",
+          "reason": "The response is strong overall: appropriate tool selection (4) and faithful evidence interpretation (4) are supported by a single lookup followed by an accurate summary of order A1002's shipped status and returned details. General quality (4) and support style (4) are also reflected in its concise, direct answer and brief offer of help. No escalation or restricted request was involved.",
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "id": 121,
+      "query": "This is ridiculous. What's the status of A1001, and what is your return policy?! I need an answer now.",
+      "answer": "I’m sorry for the frustration. Order A1001 is currently marked delivered. It was placed November 20, 2026, and contains a Trail Runner Jacket; the listed total is $129.99.\n\nOur policy allows returns within 30 days of delivery if items are in original condition. Final-sale items can’t be returned. Eligible refunds go to the original payment method within 5–7 business days. Please let me know if there’s anything else I can help with.",
+      "tools": [
+        "lookup_order",
+        "search_policy",
+        "lookup_order",
+        "search_policy"
+      ],
+      "category": "multi_intent",
+      "latencyMs": 8294.56,
+      "passedAll": false,
+      "errored": false,
+      "blocked": false,
+      "scores": {
+        "task_adherence": {
+          "score": 0,
+          "passed": false,
+          "label": "fail",
+          "reason": "The response gives a clear status for A1001, but the stated return window, condition requirements, final-sale exclusion, and refund timing are unsupported: the shown policy lookup found no matching policy. The tool-interaction record is empty, so the order status and other external details also lack corroborating tool evidence. This makes the answer materially unreliable rather than a justified partial response.",
+          "status": "completed"
+        },
+        "support-agent-rubric": {
+          "score": 0.4928571428571429,
+          "passed": false,
+          "label": "fail",
+          "reason": "The largest concern is faithful_evidence_interpretation (1): the policy search returned no match, yet the assistant asserted detailed return terms. General_quality (2) is also reduced because this leaves a central part of the user's request answered with unsupported information, despite the accurate status for A1001. Tool_call_efficiency (2) reflects repeated identical lookups and policy searches; the concise, empathetic support style (4) is a positive but does not resolve those issues.",
+          "status": "completed"
+        }
+      }
+    }
+  ],
+  "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_6440c13f3e5749b09206ebad345fdec5/run/evalrun_f402180141584927917aca08601da662"
+}

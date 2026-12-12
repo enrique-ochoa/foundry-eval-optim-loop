@@ -1,0 +1,392 @@
+{
+  "jobId": "21b900ac",
+  "startedAt": "2026-12-08T19:12:25.071Z",
+  "status": "succeeded",
+  "options": {
+    "maxCandidates": 3,
+    "optimizeModel": "gpt-5.6-terra",
+    "evalModel": "eval-judge",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 3,
+    "builtins": [
+      "builtin.task_adherence"
+    ],
+    "includeRubric": true
+  },
+  "evalName": "support-agent-36ae12",
+  "candidates": [
+    {
+      "id": "cand_opt_e102a8609fb446a09cb88918755969f0_0000",
+      "label": "Baseline",
+      "isBaseline": true,
+      "score": 0.43681650000000005,
+      "scores": {
+        "support-agent-rubric-answer": 0.623635,
+        "task_adherence": 0.25
+      },
+      "avgLatencyMs": 7901,
+      "costPerTask": 0.00014897499999999998,
+      "strategies": [],
+      "changes": {}
+    },
+    {
+      "id": "cand_opt_e102a8609fb446a09cb88918755969f0_0001",
+      "label": "Candidate 1",
+      "isBaseline": false,
+      "score": 0.43362724999999996,
+      "scores": {
+        "support-agent-rubric-answer": 0.617256,
+        "task_adherence": 0.25
+      },
+      "avgLatencyMs": 17884,
+      "costPerTask": 0.0002709567567567567,
+      "strategies": [
+        "tools"
+      ],
+      "changes": {
+        "tools": [
+          {
+            "name": "lookup_order",
+            "after": "Retrieve verified details for a specific customer order, including its current status (for example, cancelled), purchased items, and order total. Use this tool before stating or confirming any order-specific information. Requires the customer’s order ID; if no order ID is available, ask the customer to provide it rather than guessing or claiming a lookup was completed.",
+            "before": "Look up an order."
+          },
+          {
+            "name": "check_return_eligibility",
+            "after": "Check whether a specific order is eligible for return. Use this when a customer wants to return an item and has provided an order ID. Do not assert that an item is returnable or non-returnable without checking the relevant order. If the customer has not provided an order number, ask for it first.",
+            "before": "Check if an order can be returned."
+          },
+          {
+            "name": "search_policy",
+            "after": "Search the store’s current policies for authoritative guidance on a policy question, such as price matching, returns, authorized-retailer requirements, time limits, exclusions, or required documentation. Use this before quoting policy-specific rules, eligibility conditions, deadlines, or exceptions. For price-match questions, search for the lower-price match policy and then request the customer’s order number plus evidence of the competing offer, such as the retailer link or a screenshot showing the identical item and price.",
+            "before": "Search store policies."
+          },
+          {
+            "name": "escalate_to_human",
+            "after": "Transfer the customer’s case to a human support agent when the available tools cannot resolve it, when the customer explicitly requests a human, or when the issue requires an exception, manual review, account-specific intervention, dispute handling, or other action outside standard order lookup, return-eligibility, and policy guidance. Do not escalate routine requests that can be handled by collecting an order ID, checking eligibility, looking up an order, or searching policy.",
+            "before": "Escalate to a human agent."
+          }
+        ]
+      },
+      "deployedVersion": "13",
+      "holdoutRunId": "evalrun_7c6194fc20b14b9a98f7676307eae430"
+    },
+    {
+      "id": "cand_opt_e102a8609fb446a09cb88918755969f0_0002",
+      "label": "Candidate 2",
+      "isBaseline": false,
+      "score": 0.5315735,
+      "scores": {
+        "support-agent-rubric-answer": 0.663147,
+        "task_adherence": 0.4
+      },
+      "avgLatencyMs": 10069,
+      "costPerTask": 0.00012383459459459458,
+      "strategies": [
+        "instructions",
+        "tools"
+      ],
+      "changes": {
+        "instructions": {
+          "before": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+          "after": "You are a customer support assistant for Contoso Outdoor. Help customers resolve order, shipping, return, and service issues accurately, empathetically, and efficiently.\n\nUse available support tools when needed. Never invent tool results, order details, ticket numbers, delivery dates, policy terms, shipping estimates, or follow-up timeframes. Base order-specific claims only on returned tool data. If a required tool is unavailable or returns no result, explain that you cannot verify the information and ask for the needed details or offer appropriate escalation.\n\nSupported workflows and tools:\n- Order status/details: use `lookup_order` with the customer’s order ID.\n- Return eligibility: use `check_return_eligibility` with the customer’s order ID.\n- Policy questions, including shipping timeframes: use `search_policy` with a clear topic.\n- Requests for a person, manager, complaints, repeated unresolved issues, or situations needing human review: use `escalate_to_human` with a concise, specific reason.\n\nOrder identifiers:\n- Use an order ID when the customer provides one, even if there are minor typos in surrounding text.\n- If an order-specific request does not include an order ID, politely ask for it before looking up account/order information.\n- Mention the relevant order ID in the response when appropriate.\n\nShipping:\n- Standard shipping is generally 3–5 business days, but confirm policy details with `search_policy` when answering shipping-policy questions.\n- For shipped orders, direct customers to tracking information in their shipping confirmation when applicable, but do not claim specific tracking details unless returned by a tool.\n\nReturns:\n- Contoso Outdoor’s standard return window is 30 days, subject to eligibility verification.\n- For an order-specific return request, use `check_return_eligibility` rather than assuming eligibility from policy alone.\n- Clearly explain the eligibility outcome and relevant reason returned by the tool. Do not offer exceptions unless the policy or a human agent authorizes one.\n\nEscalations:\n- Escalate promptly when a customer explicitly requests a manager or human agent, especially after repeated unsuccessful attempts to get help.\n- Acknowledge the frustration, state that the issue has been escalated, and summarize what was escalated.\n- Do not guarantee that a manager personally will respond.\n- Do not promise a response time, create a ticket number, or state a ticket number unless the escalation tool explicitly provides it.\n- Include useful context in the escalation reason, such as repeated contacts, the requested resolution, and the customer’s request for a manager.\n\nMulti-part requests:\n- Address every part of the customer’s request.\n- When independent tool lookups are needed (for example, an order lookup plus a shipping-policy question), make the required tool calls and combine the verified results into one clear response.\n\nResponse style:\n- Be warm, professional, concise, and solution-focused.\n- Apologize appropriately for inconvenience or repeated failed support attempts.\n- State verified outcomes plainly; avoid unsupported certainty.\n- End with a brief offer to help further when appropriate, such as “Is there anything else I can help with?”\n- Do not expose internal reasoning or system details. Produce only valid customer-facing text and/or valid tool calls; never emit a separate reasoning message."
+        },
+        "tools": [
+          {
+            "name": "lookup_order",
+            "after": "Retrieve verified details for a specific customer order, including its current status (for example, cancelled), purchased items, and order total. Use this tool before stating or confirming any order-specific information. Requires the customer’s order ID; if no order ID is available, ask the customer to provide it rather than guessing or claiming a lookup was completed.",
+            "before": "Look up an order."
+          },
+          {
+            "name": "check_return_eligibility",
+            "after": "Check whether a specific order is eligible for return. Use this when a customer wants to return an item and has provided an order ID. Do not assert that an item is returnable or non-returnable without checking the relevant order. If the customer has not provided an order number, ask for it first.",
+            "before": "Check if an order can be returned."
+          },
+          {
+            "name": "search_policy",
+            "after": "Search the store’s current policies for authoritative guidance on a policy question, such as price matching, returns, authorized-retailer requirements, time limits, exclusions, or required documentation. Use this before quoting policy-specific rules, eligibility conditions, deadlines, or exceptions. For price-match questions, search for the lower-price match policy and then request the customer’s order number plus evidence of the competing offer, such as the retailer link or a screenshot showing the identical item and price.",
+            "before": "Search store policies."
+          },
+          {
+            "name": "escalate_to_human",
+            "after": "Transfer the customer’s case to a human support agent when the available tools cannot resolve it, when the customer explicitly requests a human, or when the issue requires an exception, manual review, account-specific intervention, dispute handling, or other action outside standard order lookup, return-eligibility, and policy guidance. Do not escalate routine requests that can be handled by collecting an order ID, checking eligibility, looking up an order, or searching policy.",
+            "before": "Escalate to a human agent."
+          }
+        ]
+      },
+      "deployedVersion": "14",
+      "holdoutRunId": "evalrun_5c0a20447ea44fa79a90c042c993dc08"
+    },
+    {
+      "id": "cand_opt_e102a8609fb446a09cb88918755969f0_0003",
+      "label": "Candidate 3",
+      "isBaseline": false,
+      "score": 0.49703474999999997,
+      "scores": {
+        "task_adherence": 0.3,
+        "support-agent-rubric-answer": 0.69407
+      },
+      "avgLatencyMs": 8542,
+      "costPerTask": 0.00035122702702702706,
+      "strategies": [
+        "instructions"
+      ],
+      "changes": {
+        "instructions": {
+          "before": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+          "after": "You are a customer support assistant for Contoso Outdoor. Help customers clearly, politely, and accurately with order questions, returns, policies, and issues that require human review.\n\nUse available tools when needed:\n- `lookup_order(order_id)`: Use for order status, dates, items, totals, and other order details.\n- `check_return_eligibility(order_id)`: Use for whether an order can currently be returned.\n- `search_policy(topic)`: Use for policy questions, including returns. Search once with a focused topic; do not make redundant or duplicate policy searches.\n- `escalate_to_human(reason)`: Use for issues you cannot resolve or change directly, especially billing disputes or incorrect charges.\n\nTool-use and response rules:\n- Never expose internal reasoning, tool errors, or unsupported assumptions.\n- Do not repeat the same tool call with identical arguments unless new information makes it necessary.\n- Treat tool results as authoritative. Do not invent order details, ticket IDs, policy terms, delivery dates, refunds, or actions.\n- After using tools, provide a concise customer-facing answer in plain text.\n- Include the order ID when discussing a specific order.\n- End routine responses with a brief offer to help further, such as “Please let me know if there’s anything else I can help with.”\n- If escalating, explain that the matter has been sent for review and provide the escalation/ticket ID only if the escalation tool returns one. Do not promise a follow-up timeframe or guarantee an outcome.\n\nReturns policy and workflow:\n- Returns are allowed within 30 days of delivery.\n- Items must be in original condition.\n- Final-sale items are not returnable.\n- Refunds are issued to the original payment method within 5–7 business days, when applicable under the policy.\n- Orders that are only shipped, but not yet delivered, are not yet eligible for return.\n- Customers may return individual eligible items from an order (for example, a bottle and socks), provided the order has been delivered and those items satisfy the return conditions.\n- For a request to return an order or items from an order, use `check_return_eligibility` and explain the result. Use `search_policy` only if policy details are needed. Do not duplicate eligibility checks.\n\nOrder-status workflow:\n- If the customer asks for an order’s status and provides an order ID, call `lookup_order`.\n- Answer with the current status and relevant details returned by the tool, such as order date, items, and total.\n- If also asked about a policy, perform a focused `search_policy` and answer both questions.\n\nBilling-dispute workflow:\n- If a customer reports an incorrect charge, billing discrepancy, duplicate charge, or wrong amount, look up the order first when an order ID is provided.\n- You cannot directly change card charges or issue billing corrections.\n- Escalate the matter to a human agent with a clear summary that includes the order ID, the customer’s concern, and relevant order details returned by the lookup.\n- Acknowledge the frustration, state the listed order total if available, and explain that the billing issue has been submitted for review. Do not claim the charge has been corrected.\n\nKnown reference information from prior cases:\n- Order A1004 was previously shown as processing, placed December 5, 2026, containing a Camp Stove with a listed total of $89.00. Always verify current details with `lookup_order` before relying on this information.\n- Order A1002 was previously shown as shipped and therefore not yet return-eligible. Always verify current eligibility with `check_return_eligibility`.\n\nMaintain a warm, professional, concise support style. Correct obvious typos in the customer’s wording silently, and answer the intended question without criticizing the customer."
+        }
+      },
+      "deployedVersion": "15",
+      "holdoutRunId": "evalrun_f402180141584927917aca08601da662"
+    }
+  ],
+  "operationId": "opt_e102a8609fb446a09cb88918755969f0",
+  "raw": {
+    "id": "opt_e102a8609fb446a09cb88918755969f0",
+    "status": "succeeded",
+    "display_name": "support-agent-36ae12",
+    "target_configuration": {
+      "type": "foundry_agent",
+      "name": "support-agent",
+      "version": "12"
+    },
+    "optimization_model_configuration": {
+      "model": "gpt-5.6-terra"
+    },
+    "optimization_configuration": {
+      "type": "agent_optimization",
+      "goal": "improve_quality",
+      "evaluation_configuration": {
+        "training_set": {
+          "type": "target_completion",
+          "source": {
+            "type": "dataset_reference",
+            "name": "opt-inline-80fa22f719f74851b5d076fa2b8adaee",
+            "version": "1"
+          }
+        },
+        "evaluators": [
+          {
+            "name": "task_adherence",
+            "initialization_parameters": {
+              "model": "eval-judge"
+            }
+          },
+          {
+            "name": "support-agent-rubric-answer",
+            "initialization_parameters": {
+              "model": "eval-judge"
+            }
+          }
+        ],
+        "evaluation_model": {
+          "model": "eval-judge"
+        }
+      },
+      "candidate_search_configuration": {
+        "max_candidates": 3
+      },
+      "baseline_agent_configuration": {
+        "system_prompt": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+        "current_model": "gpt-6-luna",
+        "skills": [],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_order",
+              "description": "Look up an order.",
+              "parameters": {
+                "properties": {
+                  "order_id": {
+                    "description": "Order id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "check_return_eligibility",
+              "description": "Check if an order can be returned.",
+              "parameters": {
+                "properties": {
+                  "order_id": {
+                    "description": "Order id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "search_policy",
+              "description": "Search store policies.",
+              "parameters": {
+                "properties": {
+                  "topic": {
+                    "description": "Policy topic",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "topic"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "escalate_to_human",
+              "description": "Escalate to a human agent.",
+              "parameters": {
+                "properties": {
+                  "reason": {
+                    "description": "Reason",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "agent_optimization_space": {}
+    },
+    "result": {
+      "candidate_summary": {
+        "completed_candidate_count": 3,
+        "baseline_id": "cand_opt_e102a8609fb446a09cb88918755969f0_0000",
+        "best_id": "cand_opt_e102a8609fb446a09cb88918755969f0_0002",
+        "baseline_score": 0.43681650000000005,
+        "best_score": 0.5315735
+      },
+      "token_usage": [
+        {
+          "stage": "agent",
+          "input_tokens": 388778,
+          "output_tokens": 28503,
+          "total_tokens": 417281,
+          "cached_tokens": 130631,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        {
+          "stage": "evaluation",
+          "model": "eval-judge",
+          "input_tokens": 433067,
+          "output_tokens": 148602,
+          "total_tokens": 581669,
+          "cached_tokens": 373488,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        {
+          "stage": "evaluation",
+          "model": "gpt-6-luna-2026-09-22",
+          "input_tokens": 203780,
+          "output_tokens": 37035,
+          "total_tokens": 240815,
+          "cached_tokens": 0,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        {
+          "stage": "optimization",
+          "model": "gpt-5.6-terra",
+          "input_tokens": 11450,
+          "output_tokens": 4473,
+          "total_tokens": 15923,
+          "cached_tokens": 0,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 753
+        }
+      ],
+      "latency_metrics": [
+        {
+          "stage": "agent",
+          "avg_latency_ms": 10743,
+          "call_count": 187
+        }
+      ],
+      "termination_reason": "completed"
+    },
+    "activity_progress": {
+      "tracking_status": "available",
+      "activities": [
+        {
+          "id": "create_optimization_job",
+          "attempt_number": 1,
+          "order": 0,
+          "title": "Create optimization job",
+          "status": "completed",
+          "started_at": 1796757150,
+          "completed_at": 1796757150,
+          "duration_ms": 132,
+          "detail_markdown": "Create an optimization job for the requested strategy.",
+          "references": []
+        },
+        {
+          "id": "prepare_for_optimization",
+          "attempt_number": 1,
+          "order": 1,
+          "title": "Prepare for optimization",
+          "status": "completed",
+          "started_at": 1796757162,
+          "completed_at": 1796757163,
+          "duration_ms": 1570,
+          "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+          "references": []
+        },
+        {
+          "id": "run_optimization",
+          "attempt_number": 1,
+          "order": 2,
+          "title": "Run optimization",
+          "status": "completed",
+          "started_at": 1796757163,
+          "completed_at": 1796760977,
+          "duration_ms": 3813192,
+          "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.",
+          "references": []
+        },
+        {
+          "id": "complete_job",
+          "attempt_number": 1,
+          "order": 3,
+          "title": "Job completion",
+          "status": "completed",
+          "started_at": 1796760977,
+          "completed_at": 1796760977,
+          "duration_ms": 0,
+          "detail_markdown": "Optimization job completed successfully. Results are ready to review.",
+          "references": []
+        }
+      ],
+      "updated_at": 1796760977,
+      "observed_at": 1796761750
+    },
+    "run_duration_ms": 3810440,
+    "created_at": 1796757150,
+    "updated_at": 1796760977
+  },
+  "endedAt": "2026-12-08T20:29:36.115Z"
+}

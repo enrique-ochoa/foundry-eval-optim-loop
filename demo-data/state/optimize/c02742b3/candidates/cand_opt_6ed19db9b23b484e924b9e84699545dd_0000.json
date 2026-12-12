@@ -1,0 +1,54 @@
+{
+  "candidate_id": "cand_opt_6ed19db9b23b484e924b9e84699545dd_0000",
+  "job_id": "opt_6ed19db9b23b484e924b9e84699545dd",
+  "name": "baseline",
+  "status": "completed",
+  "started_at": 1796696676,
+  "files": [
+    {
+      "path": "config.json",
+      "type": "config",
+      "size_in_bytes": 1888
+    },
+    {
+      "path": "results.json",
+      "type": "results",
+      "size_in_bytes": 124590
+    }
+  ],
+  "agent_version": "3",
+  "evaluation": {
+    "score": 0.4403228205128205,
+    "evaluator_scores": {
+      "task_completion": 0.358974,
+      "task_adherence": 0.230769,
+      "intent_resolution": 0.538462,
+      "relevance": 0.461538,
+      "support-agent-rubric": 0.611873
+    },
+    "avg_tokens": 903.1388888888889,
+    "candidate_cost": {
+      "model_costs": [
+        {
+          "model": "gpt-6-luna",
+          "token_usage": {
+            "prompt_tokens": 27159,
+            "cached_tokens": 0,
+            "completion_tokens": 5354,
+            "reasoning_tokens": 0,
+            "total_tokens": 32513
+          },
+          "estimated_cost": 0.005392900000000001
+        }
+      ],
+      "estimated_cost": 0.005392900000000001,
+      "estimated_cost_per_task": 0.0001498027777777778,
+      "measurement_coverage": 0.9230769230769231,
+      "currency": "USD"
+    },
+    "avg_latency_ms": 11355,
+    "eval_id": "eval_afdca2d3e7f74fd6b3cd4d86ac0ffc54",
+    "eval_run_id": "evalrun_4d8815373bbe41b9bdf80fd579b904de",
+    "completed_at": 1796697259
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jobId": "5ddacfe1",
+  "startedAt": "2026-12-08T19:03:32.224Z",
+  "status": "submitting",
+  "options": {
+    "maxCandidates": 3,
+    "optimizeModel": "gpt-5.6-terra",
+    "evalModel": "eval-judge",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 3,
+    "builtins": [
+      "builtin.task_adherence"
+    ],
+    "includeRubric": true
+  },
+  "evalName": "support-agent-120da6",
+  "candidates": []
+}

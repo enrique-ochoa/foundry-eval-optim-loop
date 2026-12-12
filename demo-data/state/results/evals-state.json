@@ -1,0 +1,117 @@
+{
+  "evals": {
+    "support-agent-1ef980": {
+      "evalId": "eval_62a8843ab155431188a301da404da271",
+      "datasetEntry": "support-agent-curated-v1",
+      "evaluators": [
+        "builtin.task_completion",
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "builtin.relevance",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-07T23:39:55.403Z"
+    },
+    "support-agent-a208c1": {
+      "evalId": "eval_5126e40cf5034c27b3eb29827d55a10a",
+      "datasetEntry": "support-agent-curated-v1-optimize",
+      "evaluators": [
+        "builtin.task_completion",
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "builtin.relevance",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T02:23:18.608Z"
+    },
+    "support-agent-2e25dd": {
+      "evalId": "eval_2a7f9c6d8c044ce2a1b590c0bc0ad538",
+      "datasetEntry": "support-agent-curated-v1-holdout",
+      "evaluators": [
+        "builtin.task_completion",
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "builtin.relevance",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T04:01:44.718Z"
+    },
+    "support-agent-d82a29": {
+      "evalId": "eval_8ec57b31420e42b89e15c99c57ba6699",
+      "datasetEntry": "support-agent-curated-v2",
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T08:23:23.283Z"
+    },
+    "support-agent-6990b9": {
+      "evalId": "eval_602b5cae9f4f48ae902aa1c935fc9e9d",
+      "datasetEntry": "support-agent-curated-v2-optimize",
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T15:00:41.120Z"
+    },
+    "support-agent-b0fec3": {
+      "evalId": "eval_1e324b2cb5724814a30916ef8a8bd76b",
+      "datasetEntry": "support-agent-curated-v2-holdout",
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T16:40:39.841Z"
+    },
+    "support-agent-35a09b": {
+      "evalId": "eval_e428e61b182e4aab9e76069a54825acc",
+      "datasetEntry": "support-agent-curated-v2-holdout",
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T17:04:04.388Z"
+    },
+    "support-agent-e8127f": {
+      "evalId": "eval_01f7adc2c96d40ba9769ada6fb99b1f0",
+      "datasetEntry": "support-agent-curated-v3",
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.intent_resolution",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T18:30:56.418Z"
+    },
+    "support-agent-120da6": {
+      "evalId": "eval_e3c7c960627749f284e6740932e12aca",
+      "datasetEntry": "support-agent-curated-v3-optimize",
+      "evaluators": [
+        "builtin.task_adherence",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T19:03:32.063Z"
+    },
+    "support-agent-36ae12": {
+      "evalId": "eval_73ba78096f1e4889a2dd2ae7d099d049",
+      "datasetEntry": "support-agent-curated-v3-optimize",
+      "evaluators": [
+        "builtin.task_adherence",
+        "support-agent-rubric-answer"
+      ],
+      "createdAt": "2026-12-08T19:12:25.061Z"
+    },
+    "support-agent-667da2": {
+      "evalId": "eval_6440c13f3e5749b09206ebad345fdec5",
+      "datasetEntry": "support-agent-curated-v3-holdout",
+      "evaluators": [
+        "builtin.task_adherence",
+        "support-agent-rubric"
+      ],
+      "createdAt": "2026-12-08T20:31:40.707Z"
+    }
+  }
+}

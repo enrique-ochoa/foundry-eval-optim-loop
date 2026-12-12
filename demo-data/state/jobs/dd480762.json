@@ -1,0 +1,64 @@
+{
+  "id": "dd480762",
+  "kind": "datasets.generate",
+  "title": "Build the dataset (mode A)",
+  "status": "succeeded",
+  "startedAt": "2026-12-09T00:03:55.339Z",
+  "logs": [
+    "Mode A: synthetic only",
+    "$ azd ai eval generate --dataset --from prompt --target support-agent --agent-instruction \"Contoso Outdoor customer support agent that answers questions about order status, return eligibility and store policies (returns, shipping, warranty, price-match) and can escalate to a human. Tools: lookup_order, check_return_eligibility, search_policy, escalate_to_human.\" --generation-model gpt-5.6-terra --max-samples 20 --dataset-name support-agent-synthetic --evaluation-level turn --path ./evals --output-dir datasets --force --no-prompt",
+    "  Starting dataset generation for \"support-agent-synthetic\"...",
+    "Generating dataset support-agent-synthetic (20 samples)...",
+    "(✓) Done: Downloaded evals/datasets/support-agent-synthetic.jsonl",
+    "(✓) Done: Added dataset 'support-agent-synthetic' (version 1.0) to evals/azure.eval.yaml",
+    "warning: Generated dataset \"support-agent-synthetic\" is declared in the catalog, but no existing eval references it. Generation does not attach artifacts to an eval. Use init to create a new eval, or explicitly edit a compatible eval's references. A trace-backed eval cannot consume a dataset; keep it unchanged and create a separate dataset-backed eval.",
+    "Generation completed",
+    "  dataset job: datagen-ec1b52c0ec1d49e293657f92be8f4a22",
+    "Next: azd ai eval init --target support-agent --source dataset --dataset support-agent-synthetic --evaluation-level turn --path ./evals",
+    "  Run this init command interactively to resolve missing inputs.",
+    "  For unattended use, add --no-prompt --judge-model <judge-deployment>. Choose these deployments independently of --generation-model.",
+    "Dataset support-agent-curated v4: 20 rows (16 optimize / 4 holdout)."
+  ],
+  "result": {
+    "version": 4,
+    "createdAt": "2026-12-09T00:08:24.468Z",
+    "count": 20,
+    "holdoutCount": 4,
+    "file": "./datasets/support-agent-curated.v4.jsonl",
+    "holdoutFile": "./datasets/support-agent-curated.v4.holdout.jsonl",
+    "optimizeFile": "./datasets/support-agent-curated.v4.optimize.jsonl",
+    "categories": {
+      "synthetic": 20
+    },
+    "lineage": {
+      "operationIds": [
+        "support-agent-synthetic-1",
+        "support-agent-synthetic-3",
+        "support-agent-synthetic-4",
+        "support-agent-synthetic-5",
+        "support-agent-synthetic-6",
+        "support-agent-synthetic-8",
+        "support-agent-synthetic-9",
+        "support-agent-synthetic-10",
+        "support-agent-synthetic-11",
+        "support-agent-synthetic-12",
+        "support-agent-synthetic-14",
+        "support-agent-synthetic-15",
+        "support-agent-synthetic-17",
+        "support-agent-synthetic-18",
+        "support-agent-synthetic-19",
+        "support-agent-synthetic-20",
+        "support-agent-synthetic-2",
+        "support-agent-synthetic-7",
+        "support-agent-synthetic-13",
+        "support-agent-synthetic-16"
+      ],
+      "parent": 3
+    },
+    "note": "Foundry data generation, mode A (support-agent-synthetic)",
+    "mode": "synthetic",
+    "generator": "azd ai eval generate --dataset --from prompt",
+    "jobId": "dd480762"
+  },
+  "endedAt": "2026-12-09T00:08:24.472Z"
+}

@@ -1,0 +1,53 @@
+name: 08 Continuous evaluation (step 8)
+
+# Scores the most recent production traces on a schedule (the Foundry evaluation rule does this server-side;
+# this workflow is the CI equivalent and can also gate a release on recent quality).
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      evaluators:
+        description: Comma separated evaluators for the monitoring eval
+        default: builtin.task_adherence,builtin.relevance,builtin.task_completion,builtin.intent_resolution
+      judge_model:
+        description: Judge deployment
+        default: eval-judge
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+          account-name: ${{ vars.AZURE_AI_ACCOUNT_NAME }}
+          project-name: ${{ vars.AZURE_AI_PROJECT_NAME }}
+          model-deployment: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+
+      - name: Create the trace-sourced eval (first run only)
+        working-directory: agent
+        env:
+          AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+        run: |
+          if ! grep -q "support-agent-monitor" evals/azure.eval.yaml 2>/dev/null; then
+            azd ai eval init --target support-agent --source traces --trace-days 1 --max-traces 50 \
+              --evaluation-level turn --evaluator "${{ inputs.evaluators || 'builtin.task_adherence,builtin.relevance,builtin.task_completion,builtin.intent_resolution' }}" \
+              --judge-model "${{ inputs.judge_model || 'eval-judge' }}" --name support-agent-monitor --path ./evals --no-prompt
+          fi
+          azd ai eval create support-agent-monitor --path ./evals --no-prompt
+
+      - name: Score recent traces
+        working-directory: agent
+        env:
+          AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+        run: azd ai eval run start --eval support-agent-monitor --path ./evals --no-prompt

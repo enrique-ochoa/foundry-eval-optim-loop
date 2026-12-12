@@ -1,0 +1,21 @@
+{
+  "id": "5ddacfe1",
+  "kind": "optimize",
+  "title": "Optimize the agent (azd ai agent optimize)",
+  "status": "failed",
+  "startedAt": "2026-12-08T19:03:14.207Z",
+  "logs": [
+    "Evaluation \"support-agent-120da6\": dataset support-agent-curated-v3-optimize (optimize), evaluators: builtin.task_adherence, support-agent-rubric",
+    "$ azd ai eval create support-agent-120da6 --path ./evals --no-prompt",
+    "Published dataset support-agent-curated-v3-optimize version 1.0",
+    "Evaluator support-agent-rubric is unchanged at version 3",
+    "(✓) Done: Created eval: support-agent-120da6 (eval_e3c7c960627749f284e6740932e12aca)",
+    "Next: azd ai eval run start --eval support-agent-120da6",
+    "Portal: https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_e3c7c960627749f284e6740932e12aca",
+    "$ azd ai agent optimize --agent support-agent --eval support-agent-120da6 --eval-config ./evals/azure.eval.yaml --optimize-model gpt-5.6-terra --eval-model eval-judge --max-candidates 3 --no-wait --no-prompt",
+    "ERROR: eval \"support-agent-120da6\": evaluator \"support-agent-rubric\" has dataMapping, which optimization cannot represent",
+    "ERROR: azd ai agent optimize --agent exited with code 1"
+  ],
+  "error": "azd ai agent optimize --agent exited with code 1",
+  "endedAt": "2026-12-08T19:03:32.964Z"
+}

@@ -1,0 +1,56 @@
+name: 05 Generate optimized versions of the agent (step 5)
+
+# Runs the Foundry agent optimizer and records the candidate agents. Nothing is deployed. Long-running (often 30-90 minutes).
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_version:
+        description: Dataset version to optimize on (uses its optimize split)
+        required: true
+        default: "3"
+      max_candidates:
+        description: Number of candidates to request
+        default: "3"
+      baseline_run:
+        description: Baseline run id (evalrun_...) to cluster the failures of, blank = skip
+        default: ""
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    environment: demo
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+          account-name: ${{ vars.AZURE_AI_ACCOUNT_NAME }}
+          project-name: ${{ vars.AZURE_AI_PROJECT_NAME }}
+          model-deployment: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+
+      - name: Optimize (azd ai agent optimize, then poll status)
+        env:
+          AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+        run: |
+          npm run cli --prefix backend -- optimize \
+            --dataset-version "${{ inputs.dataset_version }}" --max-candidates "${{ inputs.max_candidates }}" | tee optimize-result.json
+
+      - name: Group the baseline failures by likely cause
+        if: ${{ inputs.baseline_run != '' }}
+        run: npm run cli --prefix backend -- analyze --run "${{ inputs.baseline_run }}" | tee analysis.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optimization
+          path: |
+            optimize-result.json
+            analysis.json
+            .foundry/optimize/

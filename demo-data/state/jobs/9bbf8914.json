@@ -1,0 +1,29 @@
+{
+  "id": "9bbf8914",
+  "kind": "monitoring.enable",
+  "title": "Enable continuous evaluation",
+  "status": "succeeded",
+  "startedAt": "2026-12-08T04:37:31.429Z",
+  "logs": [
+    "Registering scheduled evaluation rule support-agent-continuous (every 1h, up to 50 traces)...",
+    "Continuous evaluation is enabled."
+  ],
+  "result": {
+    "evalName": "support-agent-monitor",
+    "evalId": "eval_0be805d8046f4dd5a66fb5babee63018",
+    "options": {
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.relevance",
+        "builtin.task_completion",
+        "builtin.intent_resolution"
+      ],
+      "judgeModel": "gpt-5.6-terra",
+      "intervalHours": 1,
+      "maxTraces": 50,
+      "traceDays": 1
+    },
+    "enabledAt": "2026-12-08T04:37:37.06Z"
+  },
+  "endedAt": "2026-12-08T04:37:37.062Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "1b5b3fbd",
+  "kind": "monitoring.enable",
+  "title": "Enable continuous evaluation",
+  "status": "succeeded",
+  "startedAt": "2026-12-08T18:07:05.773Z",
+  "logs": [
+    "Registering scheduled evaluation rule support-agent-continuous (every 1h, up to 50 traces)...",
+    "Continuous evaluation is enabled."
+  ],
+  "result": {
+    "evalName": "support-agent-monitor",
+    "evalId": "eval_0be805d8046f4dd5a66fb5babee63018",
+    "options": {
+      "evaluators": [
+        "builtin.task_adherence",
+        "builtin.relevance",
+        "builtin.task_completion",
+        "builtin.intent_resolution"
+      ],
+      "judgeModel": "gpt-5.6-terra",
+      "intervalHours": 1,
+      "maxTraces": 50,
+      "traceDays": 1
+    },
+    "enabledAt": "2026-12-08T18:29:14.767Z",
+    "ruleBody": {
+      "id": "support-agent-continuous",
+      "displayName": "Continuous evaluation: support-agent",
+      "description": "Scheduled evaluation of recent production traces (created by the eval loop demo).",
+      "enabled": true,
+      "eventType": "timerTrigger",
+      "action": {
+        "type": "traceEvaluation",
+        "evalId": "eval_0be805d8046f4dd5a66fb5babee63018",
+        "source": {
+          "type": "azure_ai_traces",
+          "agent_name": "support-agent",
+          "max_traces": 50
+        }
+      },
+      "schedule": {
+        "type": "Recurrence",
+        "interval": 1,
+        "schedule": {
+          "type": "Hourly",
+          "minutes": [
+            0
+          ]
+        }
+      }
+    },
+    "pausedByJob": false
+  },
+  "endedAt": "2026-12-08T18:29:14.781Z"
+}

@@ -1,0 +1,41 @@
+name: 09 Quality alert (step 9)
+
+# Compares the latest continuous-evaluation score with a threshold. When it is lower, the refresh workflow (10) is dispatched.
+# Set the repository variable ALERT_THRESHOLD (0-1) to change the threshold. Default 0.75.
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+    inputs:
+      threshold:
+        description: Quality threshold (0-1), blank = repository variable or 0.75
+        default: ""
+
+permissions:
+  id-token: write
+  contents: read
+  actions: write # lets the job dispatch the refresh workflow with gh
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+          account-name: ${{ vars.AZURE_AI_ACCOUNT_NAME }}
+          project-name: ${{ vars.AZURE_AI_PROJECT_NAME }}
+          model-deployment: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+
+      - name: Check the score and dispatch the refresh if it is below the threshold
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+          THRESHOLD: ${{ inputs.threshold || vars.ALERT_THRESHOLD || '0.75' }}
+        run: |
+          npm run cli --prefix backend -- alert-check --threshold "$THRESHOLD" --dispatch

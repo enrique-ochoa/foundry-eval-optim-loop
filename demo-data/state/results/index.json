@@ -1,0 +1,929 @@
+[
+  {
+    "runId": "evalrun_ed54087c479e40b1b65b21b039d6bd0a",
+    "evalId": "eval_62a8843ab155431188a301da404da271",
+    "evalName": "support-agent-1ef980",
+    "label": "baseline (agent v3)",
+    "kind": "baseline",
+    "agentVersion": "3",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 1,
+    "split": "full",
+    "evaluators": [
+      "builtin.task_completion",
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "builtin.relevance",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T04:46:28.142Z",
+    "counts": {
+      "total": 56,
+      "passed": 2,
+      "failed": 51,
+      "errored": 0,
+      "blocked": 3
+    },
+    "passRate": 0.03773584905660377,
+    "qualityIndex": 0.5265082735815433,
+    "passRateIndex": 0.6377358490566037,
+    "perEvaluator": [
+      {
+        "name": "task_completion",
+        "pass": 25,
+        "fail": 8,
+        "error": 23,
+        "scored": 33,
+        "passRate": 0.7575757575757576,
+        "meanScore": 0.7575757575757576,
+        "score": 0.7575757575757576,
+        "custom": false
+      },
+      {
+        "name": "task_adherence",
+        "pass": 11,
+        "fail": 22,
+        "error": 23,
+        "scored": 33,
+        "passRate": 0.3333333333333333,
+        "meanScore": 0.3333333333333333,
+        "score": 0.3333333333333333,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 32,
+        "fail": 1,
+        "error": 23,
+        "scored": 33,
+        "passRate": 0.9696969696969697,
+        "meanScore": 4.545454545454546,
+        "score": 0.8863636363636365,
+        "custom": false
+      },
+      {
+        "name": "relevance",
+        "pass": 31,
+        "fail": 2,
+        "error": 23,
+        "scored": 33,
+        "passRate": 0.9393939393939394,
+        "meanScore": 4.151515151515151,
+        "score": 0.7878787878787878,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 10,
+        "fail": 43,
+        "error": 3,
+        "scored": 53,
+        "passRate": 0.18867924528301888,
+        "meanScore": 0.36172866837520773,
+        "score": 0.36172866837520773,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 6261,
+    "p95LatencyMs": 8329
+  },
+  {
+    "runId": "evalrun_7650883fc8a04c3786012a3ab9d9a246",
+    "evalId": "eval_2a7f9c6d8c044ce2a1b590c0bc0ad538",
+    "evalName": "support-agent-2e25dd",
+    "label": "promoted Candidate 2 (agent v8)",
+    "kind": "post-deploy",
+    "agentVersion": "8",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 1,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_completion",
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "builtin.relevance",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T04:34:21.966Z",
+    "counts": {
+      "total": 17,
+      "passed": 0,
+      "failed": 17,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0,
+    "qualityIndex": 0.48488484577891877,
+    "passRateIndex": 0.6013071895424836,
+    "perEvaluator": [
+      {
+        "name": "support-agent-rubric",
+        "pass": 2,
+        "fail": 15,
+        "error": 0,
+        "scored": 17,
+        "passRate": 0.11764705882352941,
+        "meanScore": 0.3100474693356153,
+        "score": 0.3100474693356153,
+        "custom": true
+      },
+      {
+        "name": "task_completion",
+        "pass": 8,
+        "fail": 1,
+        "error": 8,
+        "scored": 9,
+        "passRate": 0.8888888888888888,
+        "meanScore": 0.8888888888888888,
+        "score": 0.8888888888888888,
+        "custom": false
+      },
+      {
+        "name": "task_adherence",
+        "pass": 1,
+        "fail": 8,
+        "error": 8,
+        "scored": 9,
+        "passRate": 0.1111111111111111,
+        "meanScore": 0.1111111111111111,
+        "score": 0.1111111111111111,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 8,
+        "fail": 1,
+        "error": 8,
+        "scored": 9,
+        "passRate": 0.8888888888888888,
+        "meanScore": 4.555555555555555,
+        "score": 0.8888888888888888,
+        "custom": false
+      },
+      {
+        "name": "relevance",
+        "pass": 9,
+        "fail": 0,
+        "error": 8,
+        "scored": 9,
+        "passRate": 1,
+        "meanScore": 4,
+        "score": 0.75,
+        "custom": false
+      }
+    ],
+    "avgLatencyMs": 7031,
+    "p95LatencyMs": 13859,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_2a7f9c6d8c044ce2a1b590c0bc0ad538/run/evalrun_7650883fc8a04c3786012a3ab9d9a246"
+  },
+  {
+    "runId": "evalrun_d19f7b70389b415eaf6e207056d251f5",
+    "evalId": "eval_2a7f9c6d8c044ce2a1b590c0bc0ad538",
+    "evalName": "support-agent-2e25dd",
+    "label": "Candidate 3 (agent v6)",
+    "kind": "candidate",
+    "agentVersion": "6",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 1,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_completion",
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "builtin.relevance",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T04:15:32.156Z",
+    "counts": {
+      "total": 17,
+      "passed": 1,
+      "failed": 16,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.058823529411764705,
+    "qualityIndex": 0.4933417014883454,
+    "passRateIndex": 0.6117647058823529,
+    "perEvaluator": [
+      {
+        "name": "support-agent-rubric",
+        "pass": 1,
+        "fail": 16,
+        "error": 0,
+        "scored": 17,
+        "passRate": 0.058823529411764705,
+        "meanScore": 0.28876673631002403,
+        "score": 0.28876673631002403,
+        "custom": true
+      },
+      {
+        "name": "task_completion",
+        "pass": 6,
+        "fail": 0,
+        "error": 11,
+        "scored": 6,
+        "passRate": 1,
+        "meanScore": 1,
+        "score": 1,
+        "custom": false
+      },
+      {
+        "name": "task_adherence",
+        "pass": 0,
+        "fail": 6,
+        "error": 11,
+        "scored": 6,
+        "passRate": 0,
+        "meanScore": 0,
+        "score": 0,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 6,
+        "fail": 0,
+        "error": 11,
+        "scored": 6,
+        "passRate": 1,
+        "meanScore": 5,
+        "score": 1,
+        "custom": false
+      },
+      {
+        "name": "relevance",
+        "pass": 6,
+        "fail": 0,
+        "error": 11,
+        "scored": 6,
+        "passRate": 1,
+        "meanScore": 4.166666666666667,
+        "score": 0.7916666666666667,
+        "custom": false
+      }
+    ],
+    "avgLatencyMs": 8451,
+    "p95LatencyMs": 21960,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_2a7f9c6d8c044ce2a1b590c0bc0ad538/run/evalrun_d19f7b70389b415eaf6e207056d251f5"
+  },
+  {
+    "runId": "evalrun_772373f1b4454a8c8449762bcadd75fc",
+    "evalId": "eval_2a7f9c6d8c044ce2a1b590c0bc0ad538",
+    "evalName": "support-agent-2e25dd",
+    "label": "Candidate 2 (agent v5)",
+    "kind": "candidate",
+    "agentVersion": "5",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 1,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_completion",
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "builtin.relevance",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T04:10:37.842Z",
+    "counts": {
+      "total": 17,
+      "passed": 0,
+      "failed": 17,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0,
+    "qualityIndex": 0.48686644965589,
+    "passRateIndex": 0.6235294117647058,
+    "perEvaluator": [
+      {
+        "name": "support-agent-rubric",
+        "pass": 2,
+        "fail": 15,
+        "error": 0,
+        "scored": 17,
+        "passRate": 0.11764705882352941,
+        "meanScore": 0.29144123264511324,
+        "score": 0.29144123264511324,
+        "custom": true
+      },
+      {
+        "name": "task_completion",
+        "pass": 11,
+        "fail": 1,
+        "error": 5,
+        "scored": 12,
+        "passRate": 0.9166666666666666,
+        "meanScore": 0.9166666666666666,
+        "score": 0.9166666666666666,
+        "custom": false
+      },
+      {
+        "name": "task_adherence",
+        "pass": 1,
+        "fail": 11,
+        "error": 5,
+        "scored": 12,
+        "passRate": 0.08333333333333333,
+        "meanScore": 0.08333333333333333,
+        "score": 0.08333333333333333,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 12,
+        "fail": 0,
+        "error": 5,
+        "scored": 12,
+        "passRate": 1,
+        "meanScore": 4.75,
+        "score": 0.9375,
+        "custom": false
+      },
+      {
+        "name": "relevance",
+        "pass": 12,
+        "fail": 0,
+        "error": 5,
+        "scored": 12,
+        "passRate": 1,
+        "meanScore": 4.166666666666667,
+        "score": 0.7916666666666667,
+        "custom": false
+      }
+    ],
+    "avgLatencyMs": 8658,
+    "p95LatencyMs": 16304,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_2a7f9c6d8c044ce2a1b590c0bc0ad538/run/evalrun_772373f1b4454a8c8449762bcadd75fc"
+  },
+  {
+    "runId": "evalrun_28d4e8f5e5c64bd38b16ac8783820fe4",
+    "evalId": "eval_2a7f9c6d8c044ce2a1b590c0bc0ad538",
+    "evalName": "support-agent-2e25dd",
+    "label": "Candidate 1 (agent v4)",
+    "kind": "candidate",
+    "agentVersion": "4",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 1,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_completion",
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "builtin.relevance",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T04:05:17.464Z",
+    "counts": {
+      "total": 17,
+      "passed": 0,
+      "failed": 17,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0,
+    "qualityIndex": 0.5001726649116489,
+    "passRateIndex": 0.6117647058823529,
+    "perEvaluator": [
+      {
+        "name": "support-agent-rubric",
+        "pass": 1,
+        "fail": 16,
+        "error": 0,
+        "scored": 17,
+        "passRate": 0.058823529411764705,
+        "meanScore": 0.3032299452079132,
+        "score": 0.3032299452079132,
+        "custom": true
+      },
+      {
+        "name": "task_completion",
+        "pass": 11,
+        "fail": 2,
+        "error": 4,
+        "scored": 13,
+        "passRate": 0.8461538461538461,
+        "meanScore": 0.8461538461538461,
+        "score": 0.8461538461538461,
+        "custom": false
+      },
+      {
+        "name": "task_adherence",
+        "pass": 2,
+        "fail": 11,
+        "error": 4,
+        "scored": 13,
+        "passRate": 0.15384615384615385,
+        "meanScore": 0.15384615384615385,
+        "score": 0.15384615384615385,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 13,
+        "fail": 0,
+        "error": 4,
+        "scored": 13,
+        "passRate": 1,
+        "meanScore": 4.846153846153846,
+        "score": 0.9615384615384615,
+        "custom": false
+      },
+      {
+        "name": "relevance",
+        "pass": 13,
+        "fail": 0,
+        "error": 4,
+        "scored": 13,
+        "passRate": 1,
+        "meanScore": 4.3076923076923075,
+        "score": 0.8269230769230769,
+        "custom": false
+      }
+    ],
+    "avgLatencyMs": 7708,
+    "p95LatencyMs": 16493,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_2a7f9c6d8c044ce2a1b590c0bc0ad538/run/evalrun_28d4e8f5e5c64bd38b16ac8783820fe4"
+  },
+  {
+    "runId": "evalrun_32dfe25d69c84eb3a4276ae232a1342d",
+    "evalId": "eval_8ec57b31420e42b89e15c99c57ba6699",
+    "evalName": "support-agent-d82a29",
+    "label": "baseline v2 (agent v9)",
+    "kind": "baseline",
+    "agentVersion": "9",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 2,
+    "split": "full",
+    "evaluators": [
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T14:58:37.749Z",
+    "counts": {
+      "total": 122,
+      "passed": 23,
+      "failed": 98,
+      "errored": 1,
+      "blocked": 0
+    },
+    "passRate": 0.19008264462809918,
+    "qualityIndex": 0.4918837418892046,
+    "passRateIndex": 0.506286642650279,
+    "perEvaluator": [
+      {
+        "name": "support-agent-rubric",
+        "pass": 24,
+        "fail": 97,
+        "error": 1,
+        "scored": 121,
+        "passRate": 0.19834710743801653,
+        "meanScore": 0.37158799659892205,
+        "score": 0.37158799659892205,
+        "custom": true
+      },
+      {
+        "name": "task_adherence",
+        "pass": 26,
+        "fail": 52,
+        "error": 44,
+        "scored": 78,
+        "passRate": 0.3333333333333333,
+        "meanScore": 0.3333333333333333,
+        "score": 0.3333333333333333,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 77,
+        "fail": 1,
+        "error": 44,
+        "scored": 78,
+        "passRate": 0.9871794871794872,
+        "meanScore": 4.564102564102564,
+        "score": 0.891025641025641,
+        "custom": false
+      }
+    ],
+    "avgLatencyMs": 6986,
+    "p95LatencyMs": 8635
+  },
+  {
+    "runId": "evalrun_691f7a7e057b4b71ba22fb4adb0ea7a6",
+    "evalId": "eval_1e324b2cb5724814a30916ef8a8bd76b",
+    "evalName": "support-agent-b0fec3",
+    "label": "Candidate 1 (agent v10)",
+    "kind": "candidate",
+    "agentVersion": "10",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 2,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T16:47:13.297Z",
+    "counts": {
+      "total": 29,
+      "passed": 4,
+      "failed": 25,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.13793103448275862,
+    "qualityIndex": 0.4511774134516628,
+    "passRateIndex": 0.45177411294352826,
+    "perEvaluator": [
+      {
+        "name": "task_adherence",
+        "pass": 5,
+        "fail": 18,
+        "error": 6,
+        "scored": 23,
+        "passRate": 0.21739130434782608,
+        "meanScore": 0.21739130434782608,
+        "score": 0.21739130434782608,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 24,
+        "fail": 0,
+        "error": 5,
+        "scored": 24,
+        "passRate": 1,
+        "meanScore": 4.333333333333333,
+        "score": 0.8333333333333333,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 4,
+        "fail": 25,
+        "error": 0,
+        "scored": 29,
+        "passRate": 0.13793103448275862,
+        "meanScore": 0.37699250806274587,
+        "score": 0.37699250806274587,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 8348,
+    "p95LatencyMs": 32486,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_1e324b2cb5724814a30916ef8a8bd76b/run/evalrun_691f7a7e057b4b71ba22fb4adb0ea7a6"
+  },
+  {
+    "runId": "evalrun_3ff42ed619e446438526cb7e4e9780ea",
+    "evalId": "eval_1e324b2cb5724814a30916ef8a8bd76b",
+    "evalName": "support-agent-b0fec3",
+    "label": "Candidate 2 (agent v11)",
+    "kind": "candidate",
+    "agentVersion": "11",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 2,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T16:57:15.911Z",
+    "counts": {
+      "total": 29,
+      "passed": 5,
+      "failed": 24,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.1724137931034483,
+    "qualityIndex": 0.469916639599431,
+    "passRateIndex": 0.4817136886102403,
+    "perEvaluator": [
+      {
+        "name": "task_adherence",
+        "pass": 6,
+        "fail": 16,
+        "error": 7,
+        "scored": 22,
+        "passRate": 0.2727272727272727,
+        "meanScore": 0.2727272727272727,
+        "score": 0.2727272727272727,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 22,
+        "fail": 0,
+        "error": 7,
+        "scored": 22,
+        "passRate": 1,
+        "meanScore": 4.5,
+        "score": 0.875,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 5,
+        "fail": 24,
+        "error": 0,
+        "scored": 29,
+        "passRate": 0.1724137931034483,
+        "meanScore": 0.3659696428352256,
+        "score": 0.3659696428352256,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 9098,
+    "p95LatencyMs": 16595,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_1e324b2cb5724814a30916ef8a8bd76b/run/evalrun_3ff42ed619e446438526cb7e4e9780ea"
+  },
+  {
+    "runId": "evalrun_623ec0d1f39b493db8fd4b3ee390b053",
+    "evalId": "eval_e428e61b182e4aab9e76069a54825acc",
+    "evalName": "support-agent-35a09b",
+    "label": "baseline v2 (agent v12) - rubric sees tool calls",
+    "kind": "baseline",
+    "agentVersion": "12",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 2,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T17:13:28.751Z",
+    "counts": {
+      "total": 29,
+      "passed": 20,
+      "failed": 9,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.6896551724137931,
+    "qualityIndex": 0.6188371922529163,
+    "passRateIndex": 0.7833775419982317,
+    "perEvaluator": [
+      {
+        "name": "task_adherence",
+        "pass": 5,
+        "fail": 8,
+        "error": 16,
+        "scored": 13,
+        "passRate": 0.38461538461538464,
+        "meanScore": 0.38461538461538464,
+        "score": 0.38461538461538464,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 13,
+        "fail": 0,
+        "error": 16,
+        "scored": 13,
+        "passRate": 1,
+        "meanScore": 4.461538461538462,
+        "score": 0.8653846153846154,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 28,
+        "fail": 1,
+        "error": 0,
+        "scored": 29,
+        "passRate": 0.9655172413793104,
+        "meanScore": 0.6126743845058326,
+        "score": 0.6126743845058326,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 16368,
+    "p95LatencyMs": 64872,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_e428e61b182e4aab9e76069a54825acc/run/evalrun_623ec0d1f39b493db8fd4b3ee390b053"
+  },
+  {
+    "runId": "evalrun_72bb37bb5fe5496aab88875b13ebdedb",
+    "evalId": "eval_01f7adc2c96d40ba9769ada6fb99b1f0",
+    "evalName": "support-agent-e8127f",
+    "label": "baseline v3 (agent v12)",
+    "kind": "baseline",
+    "agentVersion": "12",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 3,
+    "split": "full",
+    "evaluators": [
+      "builtin.task_adherence",
+      "builtin.intent_resolution",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T18:47:58.209Z",
+    "counts": {
+      "total": 69,
+      "passed": 45,
+      "failed": 24,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.6521739130434783,
+    "qualityIndex": 0.6213650950327712,
+    "passRateIndex": 0.7934146961606916,
+    "perEvaluator": [
+      {
+        "name": "support-agent-rubric",
+        "pass": 68,
+        "fail": 1,
+        "error": 0,
+        "scored": 69,
+        "passRate": 0.9855072463768116,
+        "meanScore": 0.6308880848023845,
+        "score": 0.6308880848023845,
+        "custom": true
+      },
+      {
+        "name": "task_adherence",
+        "pass": 17,
+        "fail": 21,
+        "error": 31,
+        "scored": 38,
+        "passRate": 0.4473684210526316,
+        "meanScore": 0.4473684210526316,
+        "score": 0.4473684210526316,
+        "custom": false
+      },
+      {
+        "name": "intent_resolution",
+        "pass": 36,
+        "fail": 2,
+        "error": 31,
+        "scored": 38,
+        "passRate": 0.9473684210526315,
+        "meanScore": 4.105263157894737,
+        "score": 0.7763157894736843,
+        "custom": false
+      }
+    ],
+    "avgLatencyMs": 10551,
+    "p95LatencyMs": 32549,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_01f7adc2c96d40ba9769ada6fb99b1f0/run/evalrun_72bb37bb5fe5496aab88875b13ebdedb"
+  },
+  {
+    "runId": "evalrun_7c6194fc20b14b9a98f7676307eae430",
+    "evalId": "eval_6440c13f3e5749b09206ebad345fdec5",
+    "evalName": "support-agent-667da2",
+    "label": "Candidate 1 (agent v13)",
+    "kind": "candidate",
+    "agentVersion": "13",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 3,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_adherence",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T20:38:25.114Z",
+    "counts": {
+      "total": 29,
+      "passed": 22,
+      "failed": 7,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.7586206896551724,
+    "qualityIndex": 0.526136204285586,
+    "passRateIndex": 0.7083333333333334,
+    "perEvaluator": [
+      {
+        "name": "task_adherence",
+        "pass": 5,
+        "fail": 7,
+        "error": 17,
+        "scored": 12,
+        "passRate": 0.4166666666666667,
+        "meanScore": 0.4166666666666667,
+        "score": 0.4166666666666667,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 29,
+        "fail": 0,
+        "error": 0,
+        "scored": 29,
+        "passRate": 1,
+        "meanScore": 0.6356057419045054,
+        "score": 0.6356057419045054,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 10772,
+    "p95LatencyMs": 16426,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_6440c13f3e5749b09206ebad345fdec5/run/evalrun_7c6194fc20b14b9a98f7676307eae430"
+  },
+  {
+    "runId": "evalrun_5c0a20447ea44fa79a90c042c993dc08",
+    "evalId": "eval_6440c13f3e5749b09206ebad345fdec5",
+    "evalName": "support-agent-667da2",
+    "label": "Candidate 2 (agent v14)",
+    "kind": "candidate",
+    "agentVersion": "14",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 3,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_adherence",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T20:46:45.275Z",
+    "counts": {
+      "total": 29,
+      "passed": 19,
+      "failed": 10,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.6551724137931034,
+    "qualityIndex": 0.5533266194681136,
+    "passRateIndex": 0.7196007259528131,
+    "perEvaluator": [
+      {
+        "name": "task_adherence",
+        "pass": 9,
+        "fail": 10,
+        "error": 10,
+        "scored": 19,
+        "passRate": 0.47368421052631576,
+        "meanScore": 0.47368421052631576,
+        "score": 0.47368421052631576,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 28,
+        "fail": 1,
+        "error": 0,
+        "scored": 29,
+        "passRate": 0.9655172413793104,
+        "meanScore": 0.6329690284099114,
+        "score": 0.6329690284099114,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 8292,
+    "p95LatencyMs": 16283,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_6440c13f3e5749b09206ebad345fdec5/run/evalrun_5c0a20447ea44fa79a90c042c993dc08"
+  },
+  {
+    "runId": "evalrun_f402180141584927917aca08601da662",
+    "evalId": "eval_6440c13f3e5749b09206ebad345fdec5",
+    "evalName": "support-agent-667da2",
+    "label": "Candidate 3 (agent v15)",
+    "kind": "candidate",
+    "agentVersion": "15",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 3,
+    "split": "holdout",
+    "evaluators": [
+      "builtin.task_adherence",
+      "support-agent-rubric"
+    ],
+    "createdAt": "2026-12-08T20:56:18.336Z",
+    "counts": {
+      "total": 29,
+      "passed": 13,
+      "failed": 16,
+      "errored": 0,
+      "blocked": 0
+    },
+    "passRate": 0.4482758620689655,
+    "qualityIndex": 0.48126838237316594,
+    "passRateIndex": 0.6149425287356322,
+    "perEvaluator": [
+      {
+        "name": "task_adherence",
+        "pass": 8,
+        "fail": 16,
+        "error": 5,
+        "scored": 24,
+        "passRate": 0.3333333333333333,
+        "meanScore": 0.3333333333333333,
+        "score": 0.3333333333333333,
+        "custom": false
+      },
+      {
+        "name": "support-agent-rubric",
+        "pass": 26,
+        "fail": 3,
+        "error": 0,
+        "scored": 29,
+        "passRate": 0.896551724137931,
+        "meanScore": 0.6292034314129985,
+        "score": 0.6292034314129985,
+        "custom": true
+      }
+    ],
+    "avgLatencyMs": 8036,
+    "p95LatencyMs": 13641,
+    "portalUrl": "https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_6440c13f3e5749b09206ebad345fdec5/run/evalrun_f402180141584927917aca08601da662"
+  }
+]

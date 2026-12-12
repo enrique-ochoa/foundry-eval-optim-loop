@@ -1,0 +1,10 @@
+{
+  "_comment": "Generic example. Copy this file to config/demo-values.local.json (git-ignored) and put the real values of the environment that was recorded. In demo mode the backend replaces each __PLACEHOLDER__ in the recorded data with the value from the local file, so Foundry links work for you. Without a local file the placeholders stay visible and the Foundry links are shown disabled.",
+  "__SUBSCRIPTION_ID_B64__": "AAAAAAAAAAAAAAAAAAAAAA",
+  "__RESOURCE_GROUP__": "rg-my-foundry",
+  "__FOUNDRY_ACCOUNT__": "my-foundry-account",
+  "__FOUNDRY_PROJECT__": "my-foundry-project",
+  "__AGENT_ID__": "00000000-0000-0000-0000-000000000001",
+  "__PRINCIPAL_ID__": "00000000-0000-0000-0000-000000000002",
+  "__TENANT_ADMIN__": "Administrator"
+}

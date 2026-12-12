@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.foundry/
+.env
+.env.local
+config/*.local.json
+*.log
+.venv/
+__pycache__/
+agent/.azure/
+agent/src/*/.env
+agent/src/*/.venv/
+agent/eval.yaml.bak
+.DS_Store

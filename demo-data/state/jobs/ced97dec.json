@@ -1,0 +1,21 @@
+{
+  "id": "ced97dec",
+  "kind": "monitoring.enable",
+  "title": "Enable continuous evaluation",
+  "status": "failed",
+  "startedAt": "2026-12-08T04:28:06.39Z",
+  "logs": [
+    "$ azd ai eval create support-agent-monitor --path ./evals --no-prompt",
+    "(-) Skipped: Eval support-agent-monitor is unchanged (eval_0be805d8046f4dd5a66fb5babee63018)",
+    "Next: azd ai eval run start --eval support-agent-monitor",
+    "Portal: https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_0be805d8046f4dd5a66fb5babee63018",
+    "Registering scheduled evaluation rule support-agent-continuous (every 1h, up to 50 traces)...",
+    "ERROR: PUT /evaluationrules/support-agent-continuous -> 403: {",
+    "  \"error\": {",
+    "    \"code\": \"UserError\",",
+    "    \"severity\": null,",
+    "    \"message\": \"The project managed identity could not access the project. Grant the project managed identity the Foundry User role on the project and try again. Reason: The principal `__PRINCIPAL_ID__` lacks the required data action `Microsoft.CognitiveServices/accounts/AIServices/assets/read` to perform `GET /api/p"
+  ],
+  "error": "PUT /evaluationrules/support-agent-continuous -> 403: {\n  \"error\": {\n    \"code\": \"UserError\",\n    \"severity\": null,\n    \"message\": \"The project managed identity could not access the project. Grant the project managed identity the Foundry User role on the project and try again. Reason: The principal `__PRINCIPAL_ID__` lacks the required data action `Microsoft.CognitiveServices/accounts/AIServices/assets/read` to perform `GET /api/p",
+  "endedAt": "2026-12-08T04:28:16.924Z"
+}

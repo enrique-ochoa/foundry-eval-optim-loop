@@ -1,0 +1,265 @@
+{
+  "id": "opt_6ed19db9b23b484e924b9e84699545dd",
+  "status": "succeeded",
+  "display_name": "support-agent-a208c1",
+  "target_configuration": {
+    "type": "foundry_agent",
+    "name": "support-agent",
+    "version": "3"
+  },
+  "optimization_model_configuration": {
+    "model": "gpt-5.6-terra"
+  },
+  "optimization_configuration": {
+    "type": "agent_optimization",
+    "goal": "improve_quality",
+    "evaluation_configuration": {
+      "training_set": {
+        "type": "target_completion",
+        "source": {
+          "type": "dataset_reference",
+          "name": "opt-inline-b2ec26d3d3da4a318fabd89fff66f737",
+          "version": "1"
+        }
+      },
+      "evaluators": [
+        {
+          "name": "task_completion",
+          "initialization_parameters": {
+            "model": "gpt-5.6-terra"
+          }
+        },
+        {
+          "name": "task_adherence",
+          "initialization_parameters": {
+            "model": "gpt-5.6-terra"
+          }
+        },
+        {
+          "name": "intent_resolution",
+          "initialization_parameters": {
+            "model": "gpt-5.6-terra"
+          }
+        },
+        {
+          "name": "relevance",
+          "initialization_parameters": {
+            "model": "gpt-5.6-terra"
+          }
+        },
+        {
+          "name": "support-agent-rubric",
+          "initialization_parameters": {
+            "model": "gpt-5.6-terra"
+          }
+        }
+      ],
+      "evaluation_model": {
+        "model": "gpt-5.6-terra"
+      }
+    },
+    "candidate_search_configuration": {
+      "max_candidates": 3
+    },
+    "baseline_agent_configuration": {
+      "system_prompt": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+      "current_model": "gpt-6-luna",
+      "skills": [],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "lookup_order",
+            "description": "Look up an order.",
+            "parameters": {
+              "properties": {
+                "order_id": {
+                  "description": "Order id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "order_id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "check_return_eligibility",
+            "description": "Check if an order can be returned.",
+            "parameters": {
+              "properties": {
+                "order_id": {
+                  "description": "Order id",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "order_id"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "search_policy",
+            "description": "Search store policies.",
+            "parameters": {
+              "properties": {
+                "topic": {
+                  "description": "Policy topic",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "topic"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        {
+          "type": "function",
+          "function": {
+            "name": "escalate_to_human",
+            "description": "Escalate to a human agent.",
+            "parameters": {
+              "properties": {
+                "reason": {
+                  "description": "Reason",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reason"
+              ],
+              "type": "object"
+            }
+          }
+        }
+      ]
+    },
+    "agent_optimization_space": {}
+  },
+  "result": {
+    "candidate_summary": {
+      "completed_candidate_count": 3,
+      "baseline_id": "cand_opt_6ed19db9b23b484e924b9e84699545dd_0000",
+      "best_id": "cand_opt_6ed19db9b23b484e924b9e84699545dd_0001",
+      "baseline_score": 0.4403228205128205,
+      "best_score": 0.5049364102564103
+    },
+    "token_usage": [
+      {
+        "stage": "agent",
+        "input_tokens": 416395,
+        "output_tokens": 23662,
+        "total_tokens": 440057,
+        "cached_tokens": 166790,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      {
+        "stage": "evaluation",
+        "model": "gpt-5.6-terra-2026-07-09",
+        "input_tokens": 1038654,
+        "output_tokens": 56826,
+        "total_tokens": 1095480,
+        "cached_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      {
+        "stage": "evaluation",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 408264,
+        "output_tokens": 80179,
+        "total_tokens": 488443,
+        "cached_tokens": 353965,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      {
+        "stage": "optimization",
+        "model": "gpt-5.6-terra",
+        "input_tokens": 14592,
+        "output_tokens": 4411,
+        "total_tokens": 19003,
+        "cached_tokens": 0,
+        "cache_creation_tokens": 0,
+        "reasoning_tokens": 523
+      }
+    ],
+    "latency_metrics": [
+      {
+        "stage": "agent",
+        "avg_latency_ms": 7972,
+        "call_count": 166
+      }
+    ],
+    "termination_reason": "completed"
+  },
+  "activity_progress": {
+    "tracking_status": "available",
+    "activities": [
+      {
+        "id": "create_optimization_job",
+        "attempt_number": 1,
+        "order": 0,
+        "title": "Create optimization job",
+        "status": "completed",
+        "started_at": 1796696653,
+        "completed_at": 1796696654,
+        "duration_ms": 219,
+        "detail_markdown": "Create an optimization job for the requested strategy.",
+        "references": []
+      },
+      {
+        "id": "prepare_for_optimization",
+        "attempt_number": 1,
+        "order": 1,
+        "title": "Prepare for optimization",
+        "status": "completed",
+        "started_at": 1796696673,
+        "completed_at": 1796696675,
+        "duration_ms": 1574,
+        "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+        "references": []
+      },
+      {
+        "id": "run_optimization",
+        "attempt_number": 1,
+        "order": 2,
+        "title": "Run optimization",
+        "status": "completed",
+        "started_at": 1796696675,
+        "completed_at": 1796699608,
+        "duration_ms": 2933535,
+        "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.\n\n**Execution notes**\n- Event 1\\: Candidate cand\\_opt\\_6ed19db9b23b484e924b9e84699545dd\\_0002\\: A proposal attempt failed \\(candidate\\_generation\\_content\\_filtered\\)\\. The reflection model rejected the prompt under its content policy \\(HTTP 400\\)\\. Review the agent instructions and selected evidence\\.\n- Event 2\\: Candidate cand\\_opt\\_6ed19db9b23b484e924b9e84699545dd\\_0002\\: Completed full validation after an earlier proposal failure\\.",
+        "references": []
+      },
+      {
+        "id": "complete_job",
+        "attempt_number": 1,
+        "order": 3,
+        "title": "Job completion",
+        "status": "completed",
+        "started_at": 1796699608,
+        "completed_at": 1796699608,
+        "duration_ms": 0,
+        "detail_markdown": "Optimization job completed successfully. Results are ready to review.",
+        "references": []
+      }
+    ],
+    "updated_at": 1796699608,
+    "observed_at": 1796701917
+  },
+  "run_duration_ms": 2930914,
+  "created_at": 1796696654,
+  "updated_at": 1796699608
+}

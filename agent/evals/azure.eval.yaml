@@ -1,0 +1,290 @@
+evaluators:
+  - name: support-agent-rubric-answer
+    source: ./evaluators/support-agent-rubric-answer.json
+    displayName: support-agent-rubric-answer
+    categories:
+      - quality
+      - agents
+    supportedEvaluationLevels:
+      - turn
+      - conversation
+  - name: support-agent-rubric
+    source: ./evaluators/support-agent-rubric.json
+    displayName: support-agent-rubric
+    categories:
+      - quality
+      - agents
+    supportedEvaluationLevels:
+      - turn
+      - conversation
+datasets:
+  - name: support-agent-curated-v1
+    file: ./datasets/support-agent-curated.v1.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v1-optimize
+    file: ./datasets/support-agent-curated.v1.optimize.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v1-holdout
+    file: ./datasets/support-agent-curated.v1.holdout.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v2
+    file: ./datasets/support-agent-curated.v2.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v2-optimize
+    file: ./datasets/support-agent-curated.v2.optimize.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v2-holdout
+    file: ./datasets/support-agent-curated.v2.holdout.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v3
+    file: ./datasets/support-agent-curated.v3.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v3-optimize
+    file: ./datasets/support-agent-curated.v3.optimize.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-curated-v3-holdout
+    file: ./datasets/support-agent-curated.v3.holdout.jsonl
+    tags:
+      evaluation_level: turn
+  - name: support-agent-synthetic
+    file: ./datasets/support-agent-synthetic.jsonl
+    tags:
+      evaluation_level: turn
+evals:
+  - name: support-agent-1ef980
+    description: Quality evaluation of support-agent on support-agent-curated-v1
+    dataset: support-agent-curated-v1
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_completion
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.relevance
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-a208c1
+    description: Quality evaluation of support-agent on support-agent-curated-v1-optimize
+    dataset: support-agent-curated-v1-optimize
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_completion
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.relevance
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-2e25dd
+    description: Quality evaluation of support-agent on support-agent-curated-v1-holdout
+    dataset: support-agent-curated-v1-holdout
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_completion
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.relevance
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-monitor
+    description: Basic quality evaluation for support-agent
+    source:
+      type: traces
+      lookbackHours: 24
+      maxTraces: 50
+      agentName: support-agent
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.relevance
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.task_completion
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+  - name: support-agent-d82a29
+    description: Quality evaluation of support-agent on support-agent-curated-v2
+    dataset: support-agent-curated-v2
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-6990b9
+    description: Quality evaluation of support-agent on support-agent-curated-v2-optimize
+    dataset: support-agent-curated-v2-optimize
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-b0fec3
+    description: Quality evaluation of support-agent on support-agent-curated-v2-holdout
+    dataset: support-agent-curated-v2-holdout
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-35a09b
+    description: Quality evaluation of support-agent on support-agent-curated-v2-holdout
+    dataset: support-agent-curated-v2-holdout
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: gpt-5.6-terra
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: gpt-5.6-terra
+        dataMapping:
+          query: "{{item.query}}"
+          response: "{{sample.output_items}}"
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-e8127f
+    description: Quality evaluation of support-agent on support-agent-curated-v3
+    dataset: support-agent-curated-v3
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: eval-judge
+      - evaluator: builtin.intent_resolution
+        initializationParameters:
+          model: eval-judge
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: eval-judge
+        dataMapping:
+          query: "{{item.query}}"
+          response: "{{sample.output_items}}"
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-120da6
+    description: Quality evaluation of support-agent on support-agent-curated-v3-optimize
+    dataset: support-agent-curated-v3-optimize
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: eval-judge
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: eval-judge
+        dataMapping:
+          query: "{{item.query}}"
+          response: "{{sample.output_items}}"
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-36ae12
+    description: Quality evaluation of support-agent on support-agent-curated-v3-optimize
+    dataset: support-agent-curated-v3-optimize
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: eval-judge
+      - evaluator: support-agent-rubric-answer
+        initializationParameters:
+          model: eval-judge
+    target:
+      type: agent
+      name: support-agent
+  - name: support-agent-667da2
+    description: Quality evaluation of support-agent on support-agent-curated-v3-holdout
+    dataset: support-agent-curated-v3-holdout
+    evaluationLevel: turn
+    evaluators:
+      - evaluator: builtin.task_adherence
+        initializationParameters:
+          model: eval-judge
+      - evaluator: support-agent-rubric
+        initializationParameters:
+          model: eval-judge
+        dataMapping:
+          query: "{{item.query}}"
+          response: "{{sample.output_items}}"
+    target:
+      type: agent
+      name: support-agent

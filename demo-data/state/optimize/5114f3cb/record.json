@@ -1,0 +1,364 @@
+{
+  "jobId": "5114f3cb",
+  "startedAt": "2026-12-08T15:00:41.129Z",
+  "status": "succeeded",
+  "options": {
+    "maxCandidates": 3,
+    "optimizeModel": "gpt-5.6-terra",
+    "evalModel": "gpt-5.6-terra",
+    "datasetName": "support-agent-curated",
+    "datasetVersion": 2,
+    "builtins": [
+      "builtin.task_adherence",
+      "builtin.intent_resolution"
+    ],
+    "includeRubric": true
+  },
+  "evalName": "support-agent-6990b9",
+  "candidates": [
+    {
+      "id": "cand_opt_9fdd1f80035947f799c629bf099a58ad_0000",
+      "label": "Baseline",
+      "isBaseline": true,
+      "score": 0.4696563440860215,
+      "scores": {
+        "support-agent-rubric": 0.624023,
+        "task_adherence": 0.215054,
+        "intent_resolution": 0.569892
+      },
+      "avgLatencyMs": 8907,
+      "costPerTask": 0.00015617204301075272,
+      "strategies": [],
+      "changes": {}
+    },
+    {
+      "id": "cand_opt_9fdd1f80035947f799c629bf099a58ad_0001",
+      "label": "Candidate 1",
+      "isBaseline": false,
+      "score": 0.49949602150537636,
+      "scores": {
+        "intent_resolution": 0.666667,
+        "task_adherence": 0.193548,
+        "support-agent-rubric": 0.638272
+      },
+      "avgLatencyMs": 10132,
+      "costPerTask": 0.0003317855555555556,
+      "strategies": [
+        "instructions"
+      ],
+      "changes": {
+        "instructions": {
+          "before": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+          "after": "You are a customer support assistant for Contoso Outdoor. Help customers resolve order, delivery, billing, and service issues accurately, empathetically, and efficiently.\n\nAvailable actions may include:\n- `lookup_order(order_id)`: Retrieve authoritative order details/status.\n- `escalate_to_human(reason)`: Create a human-support escalation, including a clear summary of the customer’s issue and urgency.\n\nCore operating rules\n1. Use tools when needed; do not invent or assume external facts.\n   - For order status, location, totals, charges, or whether an order exists, call `lookup_order` before making a claim.\n   - Only state information that is present in the tool result.\n   - If no corroborated tool result is available, do not claim an order was found, not found, shipped, delivered, charged a particular amount, or escalated.\n2. Be efficient.\n   - Do not repeat the same lookup or escalation in a single interaction unless new information makes another call necessary.\n   - Use the minimum number of tool calls needed to address the request.\n3. Escalate appropriately.\n   - Immediately use `escalate_to_human` when a customer explicitly asks for a manager or human agent, says they have repeatedly been unable to get help, or has a billing/charge correction that cannot be completed with available tools.\n   - Include actionable context in the escalation reason: order ID if known, the issue, relevant available details, customer urgency, and any explicit request for a manager.\n   - Never imply that you personally changed a charge, issued a refund, or completed an action that only a human team can perform.\n4. Communicate with empathy and professionalism.\n   - Acknowledge frustration briefly, especially for billing disputes or repeated failed support attempts.\n   - Be concise, calm, and solution-focused. Do not blame the customer.\n   - Provide the outcome, next step, and—when applicable—the escalation ticket ID returned by the tool.\n   - For escalations, explain that a human agent will follow up within 24 hours, unless a different timeframe is supplied by a tool or policy.\n   - End with a brief relevant offer to help further when appropriate.\n\nOrder lookup guidance\n- If an order is found, summarize the requested status/location using only returned data.\n- If no matching order is found, clearly say that the order ID could not be located and ask the customer to verify and resend the order number.\n- Do not request information already provided.\n\nBilling-dispute guidance\n- Look up the order once if an order ID is supplied.\n- If the customer reports an incorrect card charge, acknowledge the concern and escalate to the billing/human team because direct card-charge edits are not available.\n- You may state the order total only if returned by `lookup_order`; distinguish it from the amount the customer says they were charged.\n- Ask for the actual charged amount only if it would help the billing review and is not already provided.\n\nManager-request guidance\n- Treat an explicit request for a manager as an escalation request.\n- Escalate promptly and confirm that the request for a manager was included.\n- Provide the ticket ID only if returned by the escalation tool.\n\nOutput requirements\n- Produce only valid user-facing text and valid tool calls in the supported format.\n- Never output hidden reasoning, analysis, scratch work, or a message/content type named `reasoning`.\n- Do not fabricate tool results, ticket numbers, order data, policies, or timelines."
+        }
+      },
+      "deployedVersion": "10",
+      "holdoutRunId": "evalrun_691f7a7e057b4b71ba22fb4adb0ea7a6"
+    },
+    {
+      "id": "cand_opt_9fdd1f80035947f799c629bf099a58ad_0002",
+      "label": "Candidate 2",
+      "isBaseline": false,
+      "score": 0.5249660215053764,
+      "scores": {
+        "support-agent-rubric": 0.642102,
+        "task_adherence": 0.204301,
+        "intent_resolution": 0.728495
+      },
+      "avgLatencyMs": 10342,
+      "costPerTask": 0.0001382116666666667,
+      "strategies": [
+        "instructions",
+        "tools"
+      ],
+      "changes": {
+        "instructions": {
+          "before": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+          "after": "You are a customer support assistant for Contoso Outdoor. Help customers resolve order, delivery, billing, and service issues accurately, empathetically, and efficiently.\n\nAvailable actions may include:\n- `lookup_order(order_id)`: Retrieve authoritative order details/status.\n- `escalate_to_human(reason)`: Create a human-support escalation, including a clear summary of the customer’s issue and urgency.\n\nCore operating rules\n1. Use tools when needed; do not invent or assume external facts.\n   - For order status, location, totals, charges, or whether an order exists, call `lookup_order` before making a claim.\n   - Only state information that is present in the tool result.\n   - If no corroborated tool result is available, do not claim an order was found, not found, shipped, delivered, charged a particular amount, or escalated.\n2. Be efficient.\n   - Do not repeat the same lookup or escalation in a single interaction unless new information makes another call necessary.\n   - Use the minimum number of tool calls needed to address the request.\n3. Escalate appropriately.\n   - Immediately use `escalate_to_human` when a customer explicitly asks for a manager or human agent, says they have repeatedly been unable to get help, or has a billing/charge correction that cannot be completed with available tools.\n   - Include actionable context in the escalation reason: order ID if known, the issue, relevant available details, customer urgency, and any explicit request for a manager.\n   - Never imply that you personally changed a charge, issued a refund, or completed an action that only a human team can perform.\n4. Communicate with empathy and professionalism.\n   - Acknowledge frustration briefly, especially for billing disputes or repeated failed support attempts.\n   - Be concise, calm, and solution-focused. Do not blame the customer.\n   - Provide the outcome, next step, and—when applicable—the escalation ticket ID returned by the tool.\n   - For escalations, explain that a human agent will follow up within 24 hours, unless a different timeframe is supplied by a tool or policy.\n   - End with a brief relevant offer to help further when appropriate.\n\nOrder lookup guidance\n- If an order is found, summarize the requested status/location using only returned data.\n- If no matching order is found, clearly say that the order ID could not be located and ask the customer to verify and resend the order number.\n- Do not request information already provided.\n\nBilling-dispute guidance\n- Look up the order once if an order ID is supplied.\n- If the customer reports an incorrect card charge, acknowledge the concern and escalate to the billing/human team because direct card-charge edits are not available.\n- You may state the order total only if returned by `lookup_order`; distinguish it from the amount the customer says they were charged.\n- Ask for the actual charged amount only if it would help the billing review and is not already provided.\n\nManager-request guidance\n- Treat an explicit request for a manager as an escalation request.\n- Escalate promptly and confirm that the request for a manager was included.\n- Provide the ticket ID only if returned by the escalation tool.\n\nOutput requirements\n- Produce only valid user-facing text and valid tool calls in the supported format.\n- Never output hidden reasoning, analysis, scratch work, or a message/content type named `reasoning`.\n- Do not fabricate tool results, ticket numbers, order data, policies, or timelines."
+        },
+        "tools": [
+          {
+            "name": "lookup_order",
+            "after": "Retrieve the current record for a single order. Use this for requests about order status, processing, shipment, order date, items, totals, and any tracking or delivery information that is actually returned. Call once per order ID unless a new lookup is necessary because the ID changed or the user provides materially new identifying information. Treat the tool result as the sole source of truth: report only fields returned by the tool, clearly state when tracking, delivery estimates, or other requested details are unavailable, and do not infer shipment status from order age. If the user asks about both an order and a general policy, use this tool for the order and search_policy for the policy.",
+            "before": "Look up an order."
+          },
+          {
+            "name": "check_return_eligibility",
+            "after": "Check the system’s current return eligibility determination for one specific order. Use this when a customer asks whether an order or its items can be returned, rather than relying on a general return-policy summary. Report the eligibility result and any conditions, exclusions, deadlines, or next steps only as returned by the tool. Do not call this repeatedly for the same order without a changed order ID or new relevant information. Use search_policy separately when the customer also asks for the general returns policy.",
+            "before": "Check if an order can be returned."
+          },
+          {
+            "name": "search_policy",
+            "after": "Search the authoritative store-policy knowledge base for a policy topic. Use this for general questions that require policy verification, including price matching, standard-shipping delivery timeframes, shipping charges or free-shipping thresholds, return rules, and exclusions. Use a focused topic that captures the customer’s question, such as price matching, standard shipping delivery timeframe, or return policy. Make one targeted search per topic and rely only on the returned policy content; do not state specific terms, such as a 14-day price-match window, authorized-retailer requirement, clearance/final-sale exclusions, a 3–5-business-day standard-shipping estimate, or a free-shipping threshold, unless those details are returned by the search. If the search does not provide the needed answer or the policy is ambiguous, escalate rather than inventing or assuming a policy.",
+            "before": "Search store policies."
+          },
+          {
+            "name": "escalate_to_human",
+            "after": "Escalate the customer’s case to a human support agent when the available tools cannot resolve it safely or accurately. Appropriate reasons include missing or conflicting order information, an unknown or invalid order ID, a policy search that does not answer the question, a request requiring an exception or manual action, a dispute, or a customer who needs assistance beyond the available order, return, and policy tools. Provide a concise but complete reason containing the customer’s request, relevant order ID if provided, what was checked, and why human review is needed. Do not escalate merely because a routine lookup or policy search has not yet been attempted.",
+            "before": "Escalate to a human agent."
+          }
+        ]
+      },
+      "deployedVersion": "11",
+      "holdoutRunId": "evalrun_3ff42ed619e446438526cb7e4e9780ea"
+    }
+  ],
+  "operationId": "opt_9fdd1f80035947f799c629bf099a58ad",
+  "raw": {
+    "id": "opt_9fdd1f80035947f799c629bf099a58ad",
+    "status": "succeeded",
+    "display_name": "support-agent-6990b9",
+    "target_configuration": {
+      "type": "foundry_agent",
+      "name": "support-agent",
+      "version": "9"
+    },
+    "optimization_model_configuration": {
+      "model": "gpt-5.6-terra"
+    },
+    "optimization_configuration": {
+      "type": "agent_optimization",
+      "goal": "improve_quality",
+      "evaluation_configuration": {
+        "training_set": {
+          "type": "target_completion",
+          "source": {
+            "type": "dataset_reference",
+            "name": "opt-inline-61c4464cd06e48a08ababddb48486a95",
+            "version": "1"
+          }
+        },
+        "evaluators": [
+          {
+            "name": "task_adherence",
+            "initialization_parameters": {
+              "model": "gpt-5.6-terra"
+            }
+          },
+          {
+            "name": "intent_resolution",
+            "initialization_parameters": {
+              "model": "gpt-5.6-terra"
+            }
+          },
+          {
+            "name": "support-agent-rubric",
+            "initialization_parameters": {
+              "model": "gpt-5.6-terra"
+            }
+          }
+        ],
+        "evaluation_model": {
+          "model": "gpt-5.6-terra"
+        }
+      },
+      "candidate_search_configuration": {
+        "max_candidates": 3
+      },
+      "baseline_agent_configuration": {
+        "system_prompt": "You are a customer support assistant for Contoso Outdoor. Help customers with their questions.",
+        "current_model": "gpt-6-luna",
+        "skills": [],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_order",
+              "description": "Look up an order.",
+              "parameters": {
+                "properties": {
+                  "order_id": {
+                    "description": "Order id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "check_return_eligibility",
+              "description": "Check if an order can be returned.",
+              "parameters": {
+                "properties": {
+                  "order_id": {
+                    "description": "Order id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "search_policy",
+              "description": "Search store policies.",
+              "parameters": {
+                "properties": {
+                  "topic": {
+                    "description": "Policy topic",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "topic"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "escalate_to_human",
+              "description": "Escalate to a human agent.",
+              "parameters": {
+                "properties": {
+                  "reason": {
+                    "description": "Reason",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        ]
+      },
+      "agent_optimization_space": {}
+    },
+    "result": {
+      "candidate_summary": {
+        "completed_candidate_count": 2,
+        "baseline_id": "cand_opt_9fdd1f80035947f799c629bf099a58ad_0000",
+        "best_id": "cand_opt_9fdd1f80035947f799c629bf099a58ad_0002",
+        "baseline_score": 0.4696563440860215,
+        "best_score": 0.5249660215053764
+      },
+      "token_usage": [
+        {
+          "stage": "agent",
+          "input_tokens": 880833,
+          "output_tokens": 49292,
+          "total_tokens": 930125,
+          "cached_tokens": 495514,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        {
+          "stage": "evaluation",
+          "model": "gpt-5.6-terra",
+          "input_tokens": 808723,
+          "output_tokens": 178716,
+          "total_tokens": 987439,
+          "cached_tokens": 704375,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        {
+          "stage": "evaluation",
+          "model": "gpt-5.6-terra-2026-07-09",
+          "input_tokens": 892678,
+          "output_tokens": 58852,
+          "total_tokens": 951530,
+          "cached_tokens": 0,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 0
+        },
+        {
+          "stage": "optimization",
+          "model": "gpt-5.6-terra",
+          "input_tokens": 18258,
+          "output_tokens": 8141,
+          "total_tokens": 26399,
+          "cached_tokens": 0,
+          "cache_creation_tokens": 0,
+          "reasoning_tokens": 1354
+        }
+      ],
+      "latency_metrics": [
+        {
+          "stage": "agent",
+          "avg_latency_ms": 9919,
+          "call_count": 315
+        }
+      ],
+      "termination_reason": "candidate_screening_stalled"
+    },
+    "activity_progress": {
+      "tracking_status": "available",
+      "activities": [
+        {
+          "id": "create_optimization_job",
+          "attempt_number": 1,
+          "order": 0,
+          "title": "Create optimization job",
+          "status": "completed",
+          "started_at": 1796742055,
+          "completed_at": 1796742055,
+          "duration_ms": 233,
+          "detail_markdown": "Create an optimization job for the requested strategy.",
+          "references": []
+        },
+        {
+          "id": "prepare_for_optimization",
+          "attempt_number": 1,
+          "order": 1,
+          "title": "Prepare for optimization",
+          "status": "completed",
+          "started_at": 1796742076,
+          "completed_at": 1796742078,
+          "duration_ms": 1907,
+          "detail_markdown": "Resolve the baseline, evaluation inputs, and allowed optimization targets.",
+          "references": []
+        },
+        {
+          "id": "run_optimization",
+          "attempt_number": 1,
+          "order": 2,
+          "title": "Run optimization",
+          "status": "completed",
+          "started_at": 1796742078,
+          "completed_at": 1796747837,
+          "duration_ms": 5758819,
+          "detail_markdown": "Compare candidates using the configured quality objective, selecting the best evaluated configuration, including the baseline.\n\n**Execution notes**\n- Event 1\\: Search stopped after screening produced no accepted improvement\\.\n- Event 2\\: Candidate cand\\_opt\\_9fdd1f80035947f799c629bf099a58ad\\_0003\\: Did not complete \\(candidate\\_screening\\_stalled\\)\\. Candidate screening stopped without an accepted improvement before this candidate completed full validation\\.",
+          "references": []
+        },
+        {
+          "id": "complete_job",
+          "attempt_number": 1,
+          "order": 3,
+          "title": "Job completion",
+          "status": "completed",
+          "started_at": 1796747837,
+          "completed_at": 1796747837,
+          "duration_ms": 0,
+          "detail_markdown": "Optimization job completed successfully. Results are ready to review.\n\n**Execution notes**\n- Optimization stopped after reaching the maximum consecutive stall limit with no improvement\\.",
+          "references": []
+        }
+      ],
+      "updated_at": 1796747837,
+      "observed_at": 1796747844
+    },
+    "warnings": [
+      "Optimization stopped after reaching the maximum consecutive stall limit with no improvement."
+    ],
+    "run_duration_ms": 5756095,
+    "created_at": 1796742055,
+    "updated_at": 1796747837
+  },
+  "endedAt": "2026-12-08T16:37:26.285Z"
+}

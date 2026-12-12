@@ -1,0 +1,4 @@
+model: gpt-6-luna
+temperature: 0.7
+instruction_file: instructions.md
+tool_file: tools.json

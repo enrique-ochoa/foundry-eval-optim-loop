@@ -1,0 +1,49 @@
+name: 02 Build the dataset (step 2)
+
+# Foundry data generation builds a versioned evaluation dataset.
+# Mode A: synthetic only (azd ai eval generate --dataset --from prompt).
+# Mode B: adds the agent's production traces to the synthetic dataset (data generation job with a traces source).
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: A = synthetic only, B = synthetic + production traces
+        type: choice
+        options: ["A", "B"]
+        default: "A"
+      max_samples:
+        description: Test cases to generate (15-1000)
+        default: "20"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+          account-name: ${{ vars.AZURE_AI_ACCOUNT_NAME }}
+          project-name: ${{ vars.AZURE_AI_PROJECT_NAME }}
+          model-deployment: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+
+      - name: Generate the dataset
+        env:
+          AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+        run: |
+          npm run cli --prefix backend -- build-dataset --mode "${{ inputs.mode }}" --max-samples "${{ inputs.max_samples }}" | tee dataset-result.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset
+          path: |
+            dataset-result.json
+            agent/evals/datasets/

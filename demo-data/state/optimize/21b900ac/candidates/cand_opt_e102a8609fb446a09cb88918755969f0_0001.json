@@ -1,0 +1,137 @@
+{
+  "candidate_id": "cand_opt_e102a8609fb446a09cb88918755969f0_0001",
+  "job_id": "opt_e102a8609fb446a09cb88918755969f0",
+  "name": "candidate_1",
+  "status": "completed",
+  "started_at": 1796757643,
+  "output": {
+    "type": "agent_optimization",
+    "mutations": [
+      {
+        "value": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_order",
+              "description": "Retrieve verified details for a specific customer order, including its current status (for example, cancelled), purchased items, and order total. Use this tool before stating or confirming any order-specific information. Requires the customer’s order ID; if no order ID is available, ask the customer to provide it rather than guessing or claiming a lookup was completed.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "The exact customer order identifier, such as A1006. Use the order ID supplied by the customer to retrieve and verify order status, item details, and totals."
+                  }
+                },
+                "required": [
+                  "order_id"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "check_return_eligibility",
+              "description": "Check whether a specific order is eligible for return. Use this when a customer wants to return an item and has provided an order ID. Do not assert that an item is returnable or non-returnable without checking the relevant order. If the customer has not provided an order number, ask for it first.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "description": "The exact order identifier for the purchase containing the item the customer wants to return. This is required to evaluate the order’s return eligibility."
+                  }
+                },
+                "required": [
+                  "order_id"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "search_policy",
+              "description": "Search the store’s current policies for authoritative guidance on a policy question, such as price matching, returns, authorized-retailer requirements, time limits, exclusions, or required documentation. Use this before quoting policy-specific rules, eligibility conditions, deadlines, or exceptions. For price-match questions, search for the lower-price match policy and then request the customer’s order number plus evidence of the competing offer, such as the retailer link or a screenshot showing the identical item and price.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "description": "A focused description of the policy question to search, including relevant context and terms. For example: price matching a lower price at an authorized retailer, return time limits and final-sale exclusions, or required documentation for a price match."
+                  }
+                },
+                "required": [
+                  "topic"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "escalate_to_human",
+              "description": "Transfer the customer’s case to a human support agent when the available tools cannot resolve it, when the customer explicitly requests a human, or when the issue requires an exception, manual review, account-specific intervention, dispute handling, or other action outside standard order lookup, return-eligibility, and policy guidance. Do not escalate routine requests that can be handled by collecting an order ID, checking eligibility, looking up an order, or searching policy.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "description": "A concise but specific explanation of why human assistance is needed, including the customer’s request, relevant order ID if available, actions already taken, and the unresolved issue requiring manual review or an exception."
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        ],
+        "type": "tools"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "config.json",
+      "type": "config",
+      "size_in_bytes": 4251
+    },
+    {
+      "path": "results.json",
+      "type": "results",
+      "size_in_bytes": 88536
+    }
+  ],
+  "agent_version": "draft-1796758549292",
+  "evaluation": {
+    "score": 0.43362724999999996,
+    "evaluator_scores": {
+      "support-agent-rubric-answer": 0.617256,
+      "task_adherence": 0.25
+    },
+    "avg_tokens": 1949.875,
+    "candidate_cost": {
+      "model_costs": [
+        {
+          "model": "gpt-6-luna",
+          "token_usage": {
+            "prompt_tokens": 67599,
+            "cached_tokens": 0,
+            "completion_tokens": 6531,
+            "reasoning_tokens": 0,
+            "total_tokens": 74130
+          },
+          "estimated_cost": 0.010025399999999997
+        }
+      ],
+      "estimated_cost": 0.010025399999999997,
+      "estimated_cost_per_task": 0.0002709567567567567,
+      "measurement_coverage": 1,
+      "currency": "USD"
+    },
+    "avg_latency_ms": 17884,
+    "eval_id": "eval_4960faaba7da4fc3bbf1300a95dda017",
+    "eval_run_id": "evalrun_eb83b08a8d224413915d73dedd683ccd",
+    "completed_at": 1796759467
+  }
+}

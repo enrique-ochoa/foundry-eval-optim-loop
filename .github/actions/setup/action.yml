@@ -1,0 +1,79 @@
+name: Setup Foundry eval loop
+description: Signs in to Azure with OIDC, installs azd and its AI extensions, configures the azd environment for an existing Foundry project, installs the backend CLI and restores the loop state between workflow runs.
+
+inputs:
+  client-id:
+    description: Entra app (federated credential) client id
+    required: true
+  tenant-id:
+    required: true
+  subscription-id:
+    required: true
+  resource-group:
+    required: true
+  account-name:
+    description: Foundry account name
+    required: true
+  project-name:
+    description: Foundry project name
+    required: true
+  model-deployment:
+    description: Chat model deployment the agent uses
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+
+    - uses: azure/login@v2
+      with:
+        client-id: ${{ inputs.client-id }}
+        tenant-id: ${{ inputs.tenant-id }}
+        subscription-id: ${{ inputs.subscription-id }}
+
+    - uses: Azure/setup-azd@v2
+
+    - name: Sign in azd and install extensions
+      shell: bash
+      run: |
+        azd auth login --client-id "${{ inputs.client-id }}" --federated-credential-provider github --tenant-id "${{ inputs.tenant-id }}"
+        azd extension install azure.ai.agents
+        azd extension install azure.ai.evaluations
+        azd extension update azure.ai.agents || true
+
+    - name: Configure the azd environment for the existing project
+      shell: bash
+      working-directory: agent
+      env:
+        AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+      run: |
+        PROJECT_ID="/subscriptions/${{ inputs.subscription-id }}/resourceGroups/${{ inputs.resource-group }}/providers/Microsoft.CognitiveServices/accounts/${{ inputs.account-name }}/projects/${{ inputs.project-name }}"
+        ENDPOINT=$(az resource show --ids "$PROJECT_ID" --query "properties.endpoints.\"AI Foundry API\"" -o tsv)
+        azd env new ci --no-prompt || true
+        azd env select ci
+        azd env set AZURE_SUBSCRIPTION_ID "${{ inputs.subscription-id }}"
+        azd env set AZURE_RESOURCE_GROUP "${{ inputs.resource-group }}"
+        azd env set AZURE_AI_ACCOUNT_NAME "${{ inputs.account-name }}"
+        azd env set AZURE_AI_PROJECT_NAME "${{ inputs.project-name }}"
+        azd env set AZURE_AI_PROJECT_ID "$PROJECT_ID"
+        azd env set AZURE_AI_PROJECT_ENDPOINT "$ENDPOINT"
+        azd env set FOUNDRY_PROJECT_ENDPOINT "$ENDPOINT"
+        azd env set AZURE_AI_MODEL_DEPLOYMENT_NAME "${{ inputs.model-deployment }}"
+        azd env set USE_EXISTING_AI_PROJECT true
+
+    - name: Install the backend CLI
+      shell: bash
+      run: npm ci --prefix backend
+
+    - name: Restore loop state (datasets, runs, optimization records)
+      uses: actions/cache@v4
+      with:
+        path: |
+          .foundry
+          agent/evals
+        key: eval-loop-state-${{ github.run_id }}-${{ github.job }}
+        restore-keys: |
+          eval-loop-state-

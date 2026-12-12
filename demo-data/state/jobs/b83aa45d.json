@@ -1,0 +1,19 @@
+{
+  "id": "b83aa45d",
+  "kind": "datasets.harvest",
+  "title": "Harvest dataset candidates from traces (last 3h)",
+  "status": "succeeded",
+  "startedAt": "2026-12-08T08:15:41.045Z",
+  "logs": [
+    "Archived 96 previous candidates; starting from a clean review queue.",
+    "Querying Application Insights for the last 3h (max 1000 turns)...",
+    "Found 208 agent turns in traces.",
+    "Added 165 new candidates (43 duplicates skipped). 165 candidates in the review queue."
+  ],
+  "result": {
+    "added": 165,
+    "total": 165,
+    "duplicates": 43
+  },
+  "endedAt": "2026-12-08T08:16:00.829Z"
+}

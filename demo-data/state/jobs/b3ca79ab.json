@@ -1,0 +1,29 @@
+{
+  "id": "b3ca79ab",
+  "kind": "monitoring.enable",
+  "title": "Enable continuous evaluation",
+  "status": "failed",
+  "startedAt": "2026-12-08T04:24:45.891Z",
+  "logs": [
+    "$ azd ai eval init --target support-agent --source traces --trace-days 1 --max-traces 50 --evaluation-level turn --evaluator builtin.task_adherence,builtin.relevance,builtin.task_completion,builtin.intent_resolution --judge-model gpt-5.6-terra --name support-agent-monitor --path ./evals --no-prompt",
+    "(✓) Done: Detected agent target: support-agent",
+    "(✓) Done: Using data source: traces. No Application Insights connection is recorded in this environment, so the run finds rows only if the project has one",
+    "(✓) Done: Judge model deployment: gpt-5.6-terra",
+    "Updated",
+    "  evals/azure.eval.yaml             evaluation configuration (eval added)",
+    "  azure.yaml                        already declares service 'support-agent-evals'",
+    "Next: azd ai eval create support-agent-monitor",
+    "$ azd ai eval create support-agent-monitor --path ./evals --no-prompt",
+    "(✓) Done: Created eval: support-agent-monitor (eval_0be805d8046f4dd5a66fb5babee63018)",
+    "Next: azd ai eval run start --eval support-agent-monitor",
+    "Portal: https://ai.azure.com/nextgen/r/__SUBSCRIPTION_ID_B64__,__RESOURCE_GROUP__,,__FOUNDRY_ACCOUNT__,__FOUNDRY_PROJECT__/build/evaluations/eval_0be805d8046f4dd5a66fb5babee63018",
+    "Registering scheduled evaluation rule support-agent-continuous (every 1h, up to 50 traces)...",
+    "ERROR: PUT /evaluationrules/support-agent-continuous -> 403: {",
+    "  \"error\": {",
+    "    \"code\": \"UserError\",",
+    "    \"severity\": null,",
+    "    \"message\": \"The project managed identity could not access the project. Grant the project managed identity the Foundry User role on the project and try again. Reason: The principal `__PRINCIPAL_ID__` lacks the required data action `Microsoft.CognitiveServices/accounts/AIServices/assets/read` to perform `GET /api/p"
+  ],
+  "error": "PUT /evaluationrules/support-agent-continuous -> 403: {\n  \"error\": {\n    \"code\": \"UserError\",\n    \"severity\": null,\n    \"message\": \"The project managed identity could not access the project. Grant the project managed identity the Foundry User role on the project and try again. Reason: The principal `__PRINCIPAL_ID__` lacks the required data action `Microsoft.CognitiveServices/accounts/AIServices/assets/read` to perform `GET /api/p",
+  "endedAt": "2026-12-08T04:25:00.956Z"
+}

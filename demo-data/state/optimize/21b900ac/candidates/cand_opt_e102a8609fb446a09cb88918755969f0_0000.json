@@ -1,0 +1,51 @@
+{
+  "candidate_id": "cand_opt_e102a8609fb446a09cb88918755969f0_0000",
+  "job_id": "opt_e102a8609fb446a09cb88918755969f0",
+  "name": "baseline",
+  "status": "completed",
+  "started_at": 1796757165,
+  "files": [
+    {
+      "path": "config.json",
+      "type": "config",
+      "size_in_bytes": 1888
+    },
+    {
+      "path": "results.json",
+      "type": "results",
+      "size_in_bytes": 82486
+    }
+  ],
+  "agent_version": "12",
+  "evaluation": {
+    "score": 0.43681650000000005,
+    "evaluator_scores": {
+      "support-agent-rubric-answer": 0.623635,
+      "task_adherence": 0.25
+    },
+    "avg_tokens": 911.55,
+    "candidate_cost": {
+      "model_costs": [
+        {
+          "model": "gpt-6-luna",
+          "token_usage": {
+            "prompt_tokens": 30680,
+            "cached_tokens": 0,
+            "completion_tokens": 5782,
+            "reasoning_tokens": 0,
+            "total_tokens": 36462
+          },
+          "estimated_cost": 0.005958999999999999
+        }
+      ],
+      "estimated_cost": 0.005958999999999999,
+      "estimated_cost_per_task": 0.00014897499999999998,
+      "measurement_coverage": 1,
+      "currency": "USD"
+    },
+    "avg_latency_ms": 7901,
+    "eval_id": "eval_4960faaba7da4fc3bbf1300a95dda017",
+    "eval_run_id": "evalrun_7496c0f19727404787d636529266d823",
+    "completed_at": 1796757641
+  }
+}

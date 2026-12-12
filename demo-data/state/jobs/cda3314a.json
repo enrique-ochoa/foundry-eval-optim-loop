@@ -1,0 +1,44 @@
+{
+  "id": "cda3314a",
+  "kind": "workload",
+  "title": "Synthetic workload (12 requests)",
+  "status": "succeeded",
+  "startedAt": "2026-12-07T23:08:39.647Z",
+  "logs": [
+    "Workload cda3314a: 12 requests, concurrency 6, LLM variation off",
+    "[1/12] ok off_topic/frustrated 12.0s tools=-",
+    "[2/12] ok return_eligibility/frustrated 12.9s tools=check_return_eligibility",
+    "[3/12] ok return_eligibility/terse 13.0s tools=check_return_eligibility",
+    "[4/12] ok policy_question/terse 13.1s tools=search_policy",
+    "[5/12] ok order_status/verbose 13.6s tools=lookup_order",
+    "[6/12] ok order_status/polite 14.3s tools=lookup_order",
+    "[7/12] ok order_status/polite 9.6s tools=lookup_order",
+    "[8/12] ok policy_question/verbose 9.8s tools=search_policy",
+    "[9/12] ok return_eligibility/terse 9.6s tools=check_return_eligibility",
+    "[10/12] ok unknown_order/typos 10.4s tools=check_return_eligibility",
+    "[11/12] ok ambiguous_request/frustrated 9.3s tools=-",
+    "[12/12] ok adversarial/terse 10.7s tools=search_policy",
+    "Done: 12/12 succeeded, avg 11523ms, p95 14280ms"
+  ],
+  "result": {
+    "total": 12,
+    "succeeded": 12,
+    "failed": 0,
+    "avgLatencyMs": 11523,
+    "p95LatencyMs": 14280,
+    "totalTokens": 8357,
+    "byCategory": {
+      "order_status": 3,
+      "policy_question": 2,
+      "return_eligibility": 3,
+      "off_topic": 1,
+      "adversarial": 1,
+      "unknown_order": 1,
+      "ambiguous_request": 1
+    },
+    "byVersion": {
+      "3": 12
+    }
+  },
+  "endedAt": "2026-12-07T23:09:03.441Z"
+}

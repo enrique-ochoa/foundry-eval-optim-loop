@@ -1,0 +1,56 @@
+name: 03 Generate the rubric (step 3)
+
+# azd generates a custom rubric evaluator from recent traces plus a description of the agent's standards. Also used by step 10.
+on:
+  workflow_dispatch:
+    inputs:
+      trace_days:
+        description: Days of traces to learn from
+        default: "1"
+      generation_model:
+        description: Model that writes the rubric
+        default: gpt-5.6-terra
+      instruction:
+        description: What the agent does and the standards to check (blank = built-in support playbook text)
+        default: ""
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  rubric:
+    runs-on: ubuntu-latest
+    environment: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+          resource-group: ${{ vars.AZURE_RESOURCE_GROUP }}
+          account-name: ${{ vars.AZURE_AI_ACCOUNT_NAME }}
+          project-name: ${{ vars.AZURE_AI_PROJECT_NAME }}
+          model-deployment: ${{ vars.AZURE_AI_MODEL_DEPLOYMENT_NAME }}
+
+      - name: Generate the rubric from traces
+        working-directory: agent
+        env:
+          AZURE_DEV_USER_AGENT: microsoft_foundry_skill
+          INSTRUCTION: ${{ inputs.instruction }}
+        run: |
+          DEFAULT_INSTRUCTION="Contoso Outdoor customer support agent: order status, return eligibility, store policies and escalation. Check grounding in tool results, asking for a missing order number, correct tool choice, no redundant tool calls, escalation, safe refusals, scope, and concise style."
+          mkdir -p evals/evaluators
+          azd ai eval generate --evaluator --target support-agent \
+            --generation-model "${{ inputs.generation_model }}" --trace-days "${{ inputs.trace_days }}" \
+            --agent-instruction "${INSTRUCTION:-$DEFAULT_INSTRUCTION}" \
+            --evaluator-name support-agent-rubric --path ./evals --output-dir evaluators --force --no-prompt
+
+      - name: Review the rubric before publishing a new version
+        run: cat agent/evals/evaluators/support-agent-rubric.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rubric
+          path: agent/evals/evaluators/
